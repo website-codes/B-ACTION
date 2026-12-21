@@ -1,0 +1,928 @@
+* { box-sizing: border-box; }
+:root {
+  --cyan: #4ce7ff;
+  --blue: #173253;
+  --panel: rgba(7, 14, 29, .88);
+  --border: rgba(117, 190, 255, .35);
+}
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #050914; color: #fff; font-family: Arial, Helvetica, sans-serif; overscroll-behavior: none; user-select: none; -webkit-user-select: none; }
+canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+#hud { position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; padding: 17px; pointer-events: none; }
+.top, .bottom { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.status, .opponentStatus, .help, .powerPanel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 28px #0005; backdrop-filter: blur(8px); }
+.status { min-width: 175px; padding: 11px 13px; text-align: right; }
+.opponentStatus { min-width: 135px; padding: 11px 13px; border-color: rgba(165, 119, 255, .45); text-align: center; }
+.status small, .opponentStatus small { display: block; margin-bottom: 5px; color: #9eb4d3; font-size: 10px; letter-spacing: 2px; }
+#opponentStatus { color: #c9a8ff; font-size: 13px; }
+#status { font-size: 14px; }
+#progress { height: 5px; margin-top: 9px; overflow: hidden; background: #263650; border-radius: 8px; }
+#progressBar { height: 100%; width: 0%; background: linear-gradient(90deg, #22a8ff, #4ce7ff); box-shadow: 0 0 12px #4ce7ff; transition: width .12s linear; }
+.bottom { align-items: flex-end; }
+.help { max-width: min(470px, 60vw); padding: 12px 15px; color: #d8e5fa; font-size: 12px; line-height: 1.55; }
+.help strong { display: block; margin-bottom: 3px; color: var(--cyan); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; }
+.controls { display: flex; gap: 9px; pointer-events: auto; }
+.controls button { width: 57px; height: 54px; border: 1px solid #6c8eb8; border-radius: 13px; background: rgba(16, 37, 66, .94); color: white; font-size: 25px; font-weight: bold; touch-action: none; user-select: none; }
+.controls button:active { background: #30618f; transform: translateY(2px); }
+.overlay { position: fixed; inset: 0; z-index: 5; display: flex; justify-content: center; align-items: center; padding: 20px; background: rgba(2, 6, 16, .43); }
+.effectChoiceScreen { z-index: 8; }
+.panel { width: min(100%, 465px); padding: 28px; border: 1px solid #4c719a; border-radius: 20px; background: rgba(7, 15, 31, .96); box-shadow: 0 24px 80px #000b, inset 0 0 32px #16375a33; text-align: center; }
+.panel small { color: var(--cyan); font-size: 11px; font-weight: 900; letter-spacing: 3px; }
+.panel h1 { margin: 14px 0; font-size: clamp(25px, 4vw, 34px); }
+.panel p { margin: 0 0 22px; color: #b9c9e1; font-size: 14px; line-height: 1.7; }
+.mainButton { padding: 14px 24px; border: 0; border-radius: 9px; background: linear-gradient(135deg, #ff536d, #b30e31); color: white; font-weight: 900; letter-spacing: 1px; cursor: pointer; box-shadow: 0 7px 25px #c11a3d44; }
+.mainButton:hover { filter: brightness(1.15); transform: translateY(-1px); }
+.reviewPortalsButton { position: fixed; z-index: 6; right: 17px; bottom: 17px; max-width: calc(100vw - 34px); padding: 13px 18px; background: linear-gradient(135deg, #28bfff, #1766ba); box-shadow: 0 7px 25px #1688d944; pointer-events: auto; }
+.hidden { display: none !important; }
+#brawlBanner { position: fixed; z-index: 3; left: 50%; top: 43%; transform: translate(-50%, -50%) scale(.4) skewX(-8deg); color: white; font-size: clamp(48px, 10vw, 105px); font-weight: 1000; font-style: italic; letter-spacing: 8px; text-shadow: 0 3px 0 #1470a9, 0 0 16px #43eaff, 0 0 48px #218fff; opacity: 0; pointer-events: none; }
+#brawlBanner.show { animation: brawlIn 1.35s cubic-bezier(.15,.85,.25,1) forwards; }
+#brawlBanner.battleCallout { animation: battleCalloutIn .28s ease-out both; }
+@keyframes battleCalloutIn { from { opacity: 0; transform: translate(-50%, -50%) scale(.65); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+@keyframes brawlIn { 0% { opacity: 0; transform: translate(-50%,-50%) scale(2.2) skewX(-15deg); } 22% { opacity: 1; transform: translate(-50%,-50%) scale(.92) skewX(4deg); } 38% { transform: translate(-50%,-50%) scale(1.06) skewX(-3deg); } 65% { opacity: 1; transform: translate(-50%,-50%) scale(1) skewX(0); } 100% { opacity: 0; transform: translate(-50%,-50%) scale(1.12); } }
+.powerPanel { position: fixed; z-index: 3; left: 50%; bottom: 100px; width: min(390px, calc(100vw - 32px)); padding: 12px 15px; transform: translateX(-50%); pointer-events: none; }
+.powerHead { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; font-size: 11px; font-weight: 900; letter-spacing: 1.5px; }
+#powerNumber { color: var(--cyan); font-variant-numeric: tabular-nums; }
+.powerTrack { height: 13px; padding: 2px; overflow: hidden; border: 1px solid #7892b5; border-radius: 99px; background: #101c30; }
+#powerBar { width: 0%; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #29bfff, #c3fbff 65%, #ffcc55); box-shadow: 0 0 12px #39dfff; }
+.powerHint { margin-top: 7px; color: #a8bbd6; text-align: center; font-size: 10px; }
+@media (max-width: 600px) {
+  #hud { padding: 9px; }
+  .status { min-width: 125px; padding: 8px; }
+  .opponentStatus { min-width: 90px; padding: 8px 5px; }
+  #status { font-size: 12px; }
+  #opponentStatus { font-size: 10px; }
+  .help { max-width: 62vw; padding: 9px; font-size: 10px; }
+  .reviewPortalsButton { right: 9px; bottom: 9px; padding: 11px 13px; font-size: 11px; letter-spacing: .5px; }
+  .controls { gap: 6px; }
+  .controls button { width: 47px; height: 48px; font-size: 22px; }
+  .powerPanel { bottom: 86px; }
+  .panel { padding: 23px 19px; }
+  .phaseChoices.portalChoices { gap: 5px; }
+  .portalChoice { gap: 6px; padding: 6px 4px; }
+  .portalChoiceArtwork { height: 88px; }
+  .portalChoice strong { font-size: 11px; }
+  .portalChoice small { font-size: 9px; }
+  .portalPowerValues { gap: 4px 1px; }
+  .portalPowerCircle { width: 24px; height: 24px; font-size: 10px; }
+  .portalCardEffect { font-size: 8px; }
+}
+
+/* En PC el movimiento se controla con el ratón; los botones son un apoyo táctil. */
+@media (hover: hover) and (pointer: fine) {
+  .controls { display: none !important; }
+}
+@media (max-width: 600px) {
+  .powerPanel { bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .help { line-height: 1.35; }
+  .controls button { touch-action: none; }
+  .mainButton { min-height: 48px; }
+}
+.matchTracker { flex: 0 1 185px; width: min(185px, 28vw); min-width: 132px; padding: 10px 12px; background: var(--panel); border: 1px solid rgba(165, 119, 255, .45); border-radius: 12px; box-shadow: 0 8px 28px #0005; backdrop-filter: blur(8px); text-align: center; }
+.matchTracker small, .matchTracker strong, #pileStatus { display: block; }
+.matchTracker small { margin-bottom: 4px; color: #b7a0e9; font-size: 10px; letter-spacing: 2px; }
+.matchTracker strong { font-size: 17px; }
+#pileStatus { margin-top: 5px; color: #aabbd4; font-size: 9px; line-height: 1.35; }
+#teamFile { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.fileButton { display: block; width: fit-content; max-width: 100%; margin: 0 auto 10px; padding: 11px 15px; border: 1px solid #6684aa; border-radius: 9px; color: #dceaff; font-size: 13px; font-weight: 700; cursor: pointer; }
+.fileButton:hover { background: #142944; }
+.phaseStatus { min-height: 1.4em; margin-top: 12px; color: #a8bbd6; font-size: 12px; line-height: 1.5; }
+.phasePanel, .battlePanel { max-height: min(90vh, 850px); overflow: auto; }
+.portalDetailsOverlay { z-index: 7; }
+.portalDetailsPanel { position: relative; width: min(100%, 540px); max-height: min(90vh, 720px); overflow: auto; padding: 20px; text-align: left; }
+.portalDetailsHeader { margin: 0 36px 12px; text-align: center; }
+.portalDetailsHeader h1 { margin: 6px 0 2px; font-size: clamp(22px, 3vw, 30px); line-height: 1.15; }
+.portalDetailsClose { position: absolute; top: 10px; right: 12px; width: 38px; height: 38px; border: 1px solid #6684aa; border-radius: 50%; background: #101e34; color: #ecf4ff; font-size: 25px; line-height: 1; cursor: pointer; }
+.portalDetailsClose:hover { border-color: var(--cyan); color: var(--cyan); }
+.portalDetailTier { display: block; color: #9eb4d3; font-size: 12px; font-weight: 700; }
+.portalDetailsContent { display: grid; grid-template-columns: minmax(125px, 135px) minmax(0, 1fr); gap: 14px; align-items: center; }
+.portalDetailArtwork { display: grid; width: min(100%, 135px); aspect-ratio: 3 / 4; place-items: center; margin: 0 auto; overflow: hidden; border: 1px solid #38577b; border-radius: 9px; background: #101e34; }
+.portalDetailArtwork img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.portalDetailArtwork span { padding: 10px; color: #a8bbd6; text-align: center; font-size: 11px; }
+.portalDetailInfo { display: grid; min-width: 0; gap: 14px; align-content: center; }
+.portalDetailSection h2 { margin: 0 0 6px; color: var(--cyan); font-size: 11px; letter-spacing: .8px; text-transform: uppercase; }
+.portalDetailSection p { margin: 0; color: #d5e0f0; font-size: 12px; line-height: 1.4; }
+.portalDetailSection #portalDetailPowerValues .portalPowerValues { grid-template-columns: repeat(6, 28px); gap: 5px; margin-top: 0; }
+.portalDetailsPanel .phaseStatus { min-height: 0; margin-top: 8px; text-align: center; }
+@media (max-width: 600px) {
+  .portalDetailsPanel { padding: 18px 14px; }
+  .portalDetailsHeader { margin-bottom: 10px; }
+  .portalDetailsContent { grid-template-columns: minmax(110px, 135px) minmax(0, 1fr); gap: 12px; }
+  .portalDetailArtwork { width: min(100%, 130px); }
+  .portalDetailInfo { gap: 11px; }
+  .portalDetailSection #portalDetailPowerValues .portalPowerValues { grid-template-columns: repeat(6, 24px); gap: 4px; }
+  .portalDetailSection #portalDetailPowerValues .portalPowerCircle { width: 24px; height: 24px; font-size: 9px; }
+}
+@media (max-width: 420px) {
+  .portalDetailsContent { grid-template-columns: 1fr; gap: 10px; }
+  .portalDetailArtwork { width: min(100%, 120px); }
+  .portalDetailSection #portalDetailPowerValues .portalPowerValues { grid-template-columns: repeat(3, 28px); gap: 5px; }
+  .portalDetailSection #portalDetailPowerValues .portalPowerCircle { width: 28px; height: 28px; font-size: 10px; }
+}
+
+#battleScreen.abilitySelectionScreen {
+  align-items: flex-end;
+  padding: 12px clamp(8px, 2vw, 24px) calc(10px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, transparent 30%, rgba(2, 6, 16, .22));
+  pointer-events: none;
+}
+#battleScreen.abilitySelectionScreen .battlePanel {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: min(100%, 1120px);
+  max-height: min(56vh, 480px);
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+  padding: 8px clamp(10px, 2vw, 18px);
+  border-color: rgba(117, 190, 255, .62);
+  background: rgba(7, 15, 31, .94);
+  text-align: left;
+  pointer-events: auto;
+  backdrop-filter: blur(7px);
+}
+#battleParticipantCards { display: none; }
+#battleScreen.abilitySelectionScreen .battleParticipantCards {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+.battleParticipantCard {
+  position: absolute;
+  top: clamp(120px, 28vh, 230px);
+  display: grid;
+  width: clamp(82px, 16vw, 112px);
+  gap: 4px;
+  padding: 7px;
+  border: 1px solid rgba(165, 119, 255, .7);
+  border-radius: 14px;
+  background: rgba(7, 14, 29, .92);
+  box-shadow: 0 8px 24px #0008, inset 0 0 14px rgba(117, 91, 190, .14);
+  text-align: center;
+}
+.playerBattleCard { left: clamp(8px, 2vw, 24px); }
+.rivalBattleCard { right: clamp(8px, 2vw, 24px); }
+.battleParticipantArtwork {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: clamp(62px, 12vh, 84px);
+  overflow: hidden;
+}
+.battleParticipantImage,
+.battleParticipantImageOverlay {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 5px #0009);
+}
+.battleParticipantImageOverlay { z-index: 1; pointer-events: none; }
+.battleParticipantPower {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.battleParticipantPower .battleAttributeSymbol {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+}
+.battleParticipantPower .battleAttributeSymbol.no-attribute { visibility: hidden; }
+.battleParticipantGPower {
+  color: #f3f6ff;
+  font-size: clamp(17px, 2.4vw, 23px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.battleParticipantGPower.four-digit-power { font-size: clamp(15px, 2vw, 19px); }
+.portalPowerCircle.four-digit-power { font-size: 8px; }
+.battleTrapPowerDelta {
+  display: none;
+  color: #8fffd4;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 1px 5px #000, 0 0 10px #61ffc4;
+}
+.battleTrapPowerDelta.is-visible { display: block; }
+.battleTrapPowerDelta.is-decrease { color: #ff9aab; text-shadow: 0 1px 5px #000, 0 0 10px #ff536d; }
+#battleScreen .battleHeader,
+#battleScreen .battleIntro { display: contents; }
+#battleScreen .abilityConfirmSlot:empty { display: none; }
+#battleScreen.abilitySelectionScreen .battleHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+#battleScreen.abilitySelectionScreen .battleIntro { display: block; min-width: 0; }
+#battleScreen.abilitySelectionScreen .abilityConfirmSlot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+}
+#battleScreen.abilitySelectionScreen .abilityConfirmSlot .mainButton {
+  min-height: 40px;
+  padding: 9px 16px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+#battleScreen.abilitySelectionScreen .abilityConfirmSlot .mainButton:disabled {
+  filter: grayscale(.85);
+  opacity: .42;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+#battleScreen.abilitySelectionScreen #battleCardImage,
+#battleScreen.abilitySelectionScreen #battleTag { display: none; }
+#battleScreen.abilitySelectionScreen #battleTitle { margin: 0; font-size: clamp(16px, 2vw, 21px); }
+#battleScreen.abilitySelectionScreen #battleDescription { margin: 0; font-size: 11px; line-height: 1.4; }
+#battleScreen.abilitySelectionScreen .battleDetails {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  max-height: 15vh;
+  overflow-y: auto;
+}
+#battleScreen.abilitySelectionScreen .battleDetails article {
+  padding: 6px 8px;
+  font-size: 10px;
+  line-height: 1.35;
+}
+#battleScreen.abilitySelectionScreen .battleDetails article strong { margin-bottom: 2px; }
+#battleScreen.abilitySelectionScreen .powerAdjustment { flex-wrap: wrap; gap: 4px; margin-top: 5px; font-size: 10px; }
+#battleScreen.abilitySelectionScreen .powerAdjustment input { width: 64px; padding: 4px; }
+#battleScreen.abilitySelectionScreen .powerAdjustment select {
+  max-width: 130px;
+  padding: 4px;
+  border: 1px solid #496687;
+  border-radius: 6px;
+  background: #07101f;
+  color: #fff;
+}
+#battleChoices.abilitySelectionChoices {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+}
+.abilityHand {
+  display: flex;
+  min-width: 0;
+  align-items: stretch;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 3px 2px 9px;
+  overscroll-behavior-x: contain;
+  scrollbar-color: #426a96 #0a1425;
+  touch-action: pan-x;
+}
+.abilityHand.centered { justify-content: safe center; }
+#battleScreen.abilitySelectionScreen .abilityChoice {
+  display: flex;
+  flex: 0 0 clamp(104px, 11vw, 136px);
+  min-height: 0;
+  height: clamp(124px, 22vh, 184px);
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 5px;
+  overflow: hidden;
+  padding: 7px;
+  border-color: var(--ability-accent, #6684aa);
+  border-radius: 11px;
+  background: linear-gradient(155deg, #1a2c46, #091323 68%);
+  box-shadow: inset 0 0 16px rgba(0, 0, 0, .35);
+  text-align: left;
+}
+.abilityCard-red { --ability-accent: #ed5565; }
+.abilityCard-green { --ability-accent: #49c477; }
+.abilityCard-blue { --ability-accent: #4aa6ff; }
+#battleScreen.abilitySelectionScreen .abilityChoice:hover,
+#battleScreen.abilitySelectionScreen .abilityChoice[aria-pressed="true"] {
+  border-color: var(--cyan);
+  background: linear-gradient(155deg, #203b5d, #0b1729 68%);
+  box-shadow: 0 0 14px rgba(76, 231, 255, .28), inset 0 0 16px rgba(0, 0, 0, .3);
+  transform: translateY(-2px);
+}
+#battleScreen.abilitySelectionScreen .abilityChoice:disabled,
+#battleScreen.abilitySelectionScreen .abilityChoice.isUnavailable {
+  filter: brightness(.58) saturate(.62);
+  opacity: .62;
+  cursor: not-allowed;
+}
+#battleScreen.abilitySelectionScreen .abilityCardColor {
+  color: var(--ability-accent, #a8bbd6);
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: .35px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+#battleScreen.abilitySelectionScreen .abilityCardName {
+  display: block;
+  min-height: 1.2em;
+  overflow: hidden;
+  color: #f1f7ff;
+  font-size: 10px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow-wrap: anywhere;
+}
+.abilityCardArtwork {
+  position: relative;
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 6px;
+  background: radial-gradient(ellipse at 50% 35%, #33567b, #101c30 70%);
+}
+.abilityCardArtwork img { display: block; width: 100%; height: 100%; opacity: 0; object-fit: contain; transition: opacity .16s ease; }
+.abilityCardArtwork.hasCardArt img { opacity: 1; }
+.abilityCardArtwork.hasCardArt .abilityCardArtworkFallback,
+.abilityCardArtworkFallback[hidden] { display: none !important; }
+.abilityCardArtworkFallback {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-content: center;
+  gap: 4px;
+  padding: 5px;
+  color: #b7c8df;
+  font-size: 9px;
+  text-align: center;
+}
+.abilityCardArtworkFallback::before {
+  color: var(--ability-accent, #b7c8df);
+  content: "✦";
+  font-size: 28px;
+  line-height: 1;
+  text-shadow: 0 0 14px currentColor;
+}
+#battleScreen.abilitySelectionScreen .abilityCardHint {
+  color: #9eb4d3;
+  font-size: 7px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.abilityCardTooltip {
+  position: fixed;
+  z-index: 12;
+  width: min(320px, calc(100vw - 24px));
+  max-height: min(34vh, 260px);
+  overflow: auto;
+  padding: 11px 13px;
+  border: 1px solid var(--ability-tooltip-accent, var(--cyan));
+  border-radius: 10px;
+  background: rgba(5, 12, 24, .98);
+  box-shadow: 0 12px 34px #000b, 0 0 18px rgba(76, 231, 255, .16);
+  color: #dce8f8;
+  pointer-events: none;
+  text-align: left;
+}
+.abilityCardTooltip[hidden] { display: none !important; }
+.abilityCardTooltip small {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ability-tooltip-accent, var(--cyan));
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.abilityCardTooltip strong { display: block; color: #fff; font-size: 14px; }
+.abilityCardTooltip p { margin: 7px 0 0; color: #c3d1e5; font-size: 12px; line-height: 1.45; }
+.abilityAttributeBonusSection { margin-top: 8px; }
+.abilityAttributeBonusSection > strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--ability-tooltip-accent, var(--cyan));
+  font-size: 11px;
+}
+.abilityAttributeBonusValues { display: flex; flex-wrap: wrap; gap: 5px; }
+.abilityAttributeBonusValues .portalPowerCircle { width: 36px; height: 36px; font-size: 9px; }
+#battleScreen.abilitySelectionScreen .abilityAttributeBonusSection { margin-top: 4px; }
+#battleScreen.abilitySelectionScreen .abilityAttributeBonusSection > strong { margin-bottom: 3px; font-size: 9px; }
+#battleScreen.abilitySelectionScreen .abilityAttributeBonusValues .portalPowerCircle { width: 30px; height: 30px; font-size: 8px; }
+.abilityHandEmpty { align-self: center; margin: 12px; color: #c9d8ed; font-size: 12px; }
+.abilityActions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.abilityActions .phaseStatus { min-height: 0; flex: 1; margin: 0; font-size: 10px; line-height: 1.3; }
+.abilityActions .mainButton { min-height: 40px; padding: 9px 16px; font-size: 11px; }
+#battleScreen.abilitySelectionScreen #battleStatus { min-height: 0; margin: 0; font-size: 10px; }
+.corocoroShout {
+  color: #fff59d !important;
+  font-size: clamp(22px, 4vw, 42px) !important;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-align: center;
+  text-shadow: 0 0 8px #ffb300, 0 0 18px #ff6a00;
+  transform-origin: center;
+  animation: corocoroShake .12s linear infinite;
+}
+@keyframes corocoroShake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  25% { transform: translate(-4px, 2px) rotate(-1deg) scale(1.03); }
+  50% { transform: translate(3px, -3px) rotate(1deg) scale(.98); }
+  75% { transform: translate(-2px, -1px) rotate(-1deg) scale(1.02); }
+}
+
+@media (max-width: 600px) {
+  #battleScreen.abilitySelectionScreen { padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); }
+  #battleScreen.abilitySelectionScreen .battlePanel { max-height: min(58vh, 420px); padding: 9px; }
+  #battleScreen.abilitySelectionScreen #battleDescription { font-size: 10px; }
+  .battleParticipantCard { top: clamp(98px, 28vh, 156px); width: clamp(76px, 19vw, 98px); padding: 5px; }
+  .battleParticipantArtwork { height: clamp(54px, 10vh, 68px); }
+  .battleParticipantPower { gap: 4px; }
+  .battleParticipantPower .battleAttributeSymbol { flex-basis: 27px; width: 27px; height: 27px; }
+  .battleParticipantGPower { font-size: clamp(14px, 4vw, 18px); }
+  .battleParticipantGPower.four-digit-power { font-size: clamp(12px, 3.4vw, 15px); }
+  .abilityHand { gap: 7px; }
+  #battleScreen.abilitySelectionScreen .abilityChoice { flex-basis: 100px; height: clamp(122px, 22vh, 160px); }
+  .abilityActions { gap: 6px; }
+  .abilityActions .mainButton { padding: 8px 10px; font-size: 10px; letter-spacing: .3px; }
+  #battleScreen.abilitySelectionScreen .abilityConfirmSlot { gap: 4px; }
+  #battleScreen.abilitySelectionScreen .abilityConfirmSlot .mainButton { padding: 8px 9px; font-size: 9px; letter-spacing: .2px; }
+  #battleScreen.portalCardRevealScreen #battleCardImage { width: min(52vw, 380px); max-height: 56vh; }
+  #battleScreen.portalCardRevealScreen .battleParticipantCard,
+  #battleScreen.battlePowerChangeScreen .battleParticipantCard { bottom: calc(132px + env(safe-area-inset-bottom)); width: clamp(74px, 20vw, 96px); padding: 5px; }
+  #battleScreen.portalEffectDisplayScreen .battlePanel {
+    width: min(94vw, 560px);
+    max-height: min(76vh, 620px);
+    grid-template-columns: minmax(82px, 125px) minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px;
+  }
+  #battleScreen.portalEffectDisplayScreen #battleCardImage { max-height: 60vh; }
+  #battleScreen.portalEffectDisplayScreen #battleTitle { margin-bottom: 7px; font-size: 16px; }
+  #battleScreen.portalEffectDisplayScreen #battleDescription { font-size: 11px; }
+}
+@media (min-width: 601px) and (max-width: 800px) {
+  #battleScreen.abilitySelectionScreen .battlePanel { max-height: min(50vh, 420px); }
+  .abilityHand { gap: 8px; }
+  #battleScreen.abilitySelectionScreen .abilityChoice { flex-basis: 96px; }
+}
+@media (max-height: 560px) {
+  #battleScreen.abilitySelectionScreen .battlePanel { max-height: calc(100vh - 16px); padding-top: 7px; padding-bottom: 7px; }
+  #battleScreen.abilitySelectionScreen #battleDescription { display: none; }
+  #battleScreen.abilitySelectionScreen .battleDetails { max-height: 10vh; }
+  #battleScreen.abilitySelectionScreen .abilityChoice { height: clamp(120px, 31vh, 160px); }
+}
+#battleScreen.abilitySelectionScreen.hasSelectedAbilities .abilityChoice {
+  height: clamp(112px, 20vh, 170px);
+}
+@media (max-width: 600px) {
+  #battleScreen.abilitySelectionScreen.hasSelectedAbilities .abilityChoice {
+    height: clamp(110px, 20vh, 148px);
+  }
+}
+
+.coinFlipOverlay {
+  z-index: 20;
+  overflow: hidden;
+  padding: 0;
+  background: rgba(2, 6, 16, .62);
+}
+.coinFlipVisuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.coinRerollPrompt {
+  position: fixed;
+  z-index: 22;
+  left: 50%;
+  bottom: max(22px, 7vh);
+  width: min(320px, calc(100vw - 32px));
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(7, 14, 29, .96);
+  box-shadow: 0 12px 40px #000b;
+  text-align: center;
+  transform: translateX(-50%);
+}
+.coinRerollPrompt p {
+  margin: 0;
+  color: #e7f2ff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.coinFlipActions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+.coinFlipActions .mainButton { min-width: 92px; }
+.coinFlipCoin {
+  position: fixed;
+  z-index: 21;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: clamp(118px, 22vw, 176px);
+  aspect-ratio: 1;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  transform: translate(-50%, -50%);
+}
+.coinFlipCoin:active { cursor: grabbing; }
+.coinFlipCoin:focus-visible { outline: 3px solid var(--cyan); outline-offset: 7px; }
+.coinFlipCoin.is-tossing { animation: coinTossMotion .9s ease-in-out; }
+.coinFlipCoin.is-result {
+  animation: coinResultGrowFade 1s ease-out forwards;
+  cursor: default;
+  pointer-events: none;
+}
+.coinFlipDisc {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .9s cubic-bezier(.15, .75, .2, 1);
+}
+.coinFlipFace {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border: 2px solid rgba(255, 232, 153, .92);
+  border-radius: 50%;
+  background-repeat: no-repeat;
+  background-size: 200% 100%;
+  backface-visibility: hidden;
+  filter: drop-shadow(0 10px 18px #000b);
+}
+.coinHeads { background-position: left center; }
+.coinTails { background-position: right center; transform: rotateY(180deg); }
+@keyframes coinTossMotion {
+  0%, 100% { margin-top: 0; }
+  45% { margin-top: -56px; }
+}
+@keyframes coinResultGrowFade {
+  0% { opacity: 1; scale: 1; }
+  30% { opacity: 1; scale: 1.12; }
+  100% { opacity: 0; scale: 1.12; }
+}
+@media (max-width: 600px) {
+  .coinFlipCoin { width: clamp(112px, 29vw, 150px); }
+  .coinRerollPrompt { bottom: max(16px, 4vh); padding: 11px 12px; }
+}
+
+.phaseChoices { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 9px; margin-top: 14px; }
+.effectChoiceConfirm { grid-column: 1 / -1; justify-self: center; margin-top: 8px; }
+.phaseChoices.portalChoices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.phaseChoices.bakuganChoices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.phaseChoice { display: flex; min-height: 58px; flex-direction: column; justify-content: center; gap: 4px; padding: 10px; border: 1px solid #38577b; border-radius: 10px; background: #101e34; color: #ecf4ff; text-align: left; cursor: pointer; }
+.phaseChoice:hover, .phaseChoice[aria-pressed="true"] { border-color: var(--cyan); background: #16304c; }
+.phaseChoice strong { font-size: 13px; }
+.phaseChoice small { color: #a8bbd6; font-size: 10px; letter-spacing: .3px; }
+.phaseChoice:disabled { opacity: .48; cursor: not-allowed; }
+.preLaunchAbilityButton {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 8;
+  width: min(300px, calc(100vw - 32px));
+  border-color: #db5269;
+  background: linear-gradient(145deg, #3a1c30, #111b31);
+}
+.preLaunchAbilityButton strong { color: #fff; }
+.preLaunchAbilityButton small { color: #ffd1d8; }
+.bakuganChoicePhase .panel { width: min(100%, 760px); }
+.bakuganChoice { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; min-height: 96px; gap: 10px; }
+.bakuganChoiceArtwork { display: grid; width: 76px; height: 76px; place-items: center; overflow: hidden; }
+.bakuganChoiceImage, .bakuganChoiceImagePlaceholder { grid-area: 1 / 1; }
+.bakuganChoiceImage { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 6px #0009); }
+.bakuganChoiceImagePlaceholder { color: #a8bbd6; font-size: 9px; line-height: 1.3; text-align: center; }
+.bakuganChoiceCopy { display: grid; min-width: 0; gap: 5px; }
+.bakuganChoiceCopy strong, .bakuganChoiceCopy small { overflow-wrap: anywhere; }
+.portalChoice { min-width: 0; min-height: 0; align-items: stretch; justify-content: flex-start; padding: 8px; text-align: center; }
+.portalChoiceArtwork { display: flex; width: 100%; height: 128px; align-items: center; justify-content: center; overflow: hidden; }
+.portalChoiceSprite { width: auto; height: 100%; max-width: 100%; aspect-ratio: 3 / 4; border-radius: 4px; background-repeat: no-repeat; }
+.portalChoiceArtwork span { color: #a8bbd6; font-size: 10px; line-height: 1.4; }
+.portalChoice strong { overflow-wrap: anywhere; line-height: 1.3; }
+.portalChoice small { text-align: center; }
+.portalPowerValues { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px 2px; margin-top: 4px; }
+.portalPowerValue { display: grid; min-width: 0; justify-items: center; color: #dce5f5; }
+.portalPowerCircle { display: grid; width: 28px; height: 28px; place-items: center; border: 1.5px solid rgba(255, 255, 255, .4); border-radius: 50%; background-image: linear-gradient(rgba(0, 0, 0, .14), rgba(0, 0, 0, .14)), url("../spritesheet_pyrus_aquos_ventus_subterra_darkus_haos.png"); background-repeat: no-repeat; background-size: auto, 300% 200%; color: #fff; font-size: 11px; font-weight: 750; -webkit-text-stroke: 1px #173253; paint-order: stroke fill; text-shadow: -1px -1px 0 #173253, 0 -1px 0 #173253, 1px -1px 0 #173253, 1px 0 0 #173253, 1px 1px 0 #173253, 0 1px 0 #173253, -1px 1px 0 #173253, -1px 0 0 #173253; }
+.portalPowerCircle.highlight-bonus { box-shadow: 0 0 0 2px rgba(255, 221, 110, .36), 0 0 10px 3px rgba(255, 214, 87, .34); }
+.portalPowerCircle.pyrus { background-color: #d83a34; background-position: 0 0, 0 0; }
+.portalPowerCircle.aquos { background-color: #2775c7; background-position: 0 0, 50% 0; }
+.portalPowerCircle.ventus { background-color: #27924e; background-position: 0 0, 100% 0; }
+.portalPowerCircle.subterra { background-color: #8c5a35; background-position: 0 0, 0 100%; }
+.portalPowerCircle.darkus { background-color: #171820; background-position: 0 0, 50% 100%; }
+.portalPowerCircle.haos { background-color: #ecebdc; background-position: 0 0, 100% 100%; }
+.portalCardEffect { display: block; width: 100%; margin-top: 5px; color: #d5e0f0; font-size: 9px; font-weight: 400; line-height: 1.35; overflow-wrap: anywhere; text-align: justify; text-align-last: center; }
+.attribute-pyrus { border-left: 5px solid #f04444; }
+.attribute-aquos { border-left: 5px solid #328dff; }
+.attribute-subterra { border-left: 5px solid #a47743; }
+.attribute-haos { border-left: 5px solid #f0f3ff; }
+.attribute-darkus { border-left: 5px solid #5b536b; }
+.attribute-ventus { border-left: 5px solid #55bd65; }
+.battlePanel { position: relative; }
+#battleCardImage { display: block; width: min(100%, 220px); max-height: 130px; object-fit: cover; margin: -5px auto 13px; border-radius: 9px; }
+#battleScreen.portalCardRevealScreen,
+#battleScreen.battlePowerChangeScreen { padding: 0; background: rgba(2, 6, 16, .28); pointer-events: none; }
+#battleScreen.portalCardRevealScreen .battlePanel {
+  z-index: 2;
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  max-height: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#battleScreen.portalCardRevealScreen #battleCardImage {
+  width: min(56vw, 560px);
+  max-height: 65vh;
+  margin: 0;
+  object-fit: contain;
+  animation: portalCardGrowFade 1s ease-out both;
+}
+#battleScreen.portalCardRevealScreen #battleTag,
+#battleScreen.portalCardRevealScreen .battleHeader,
+#battleScreen.portalCardRevealScreen .battleDetails,
+#battleScreen.portalCardRevealScreen #battleChoices,
+#battleScreen.portalCardRevealScreen #battleStatus,
+#battleScreen.battlePowerChangeScreen .battlePanel { display: none; }
+@keyframes portalCardGrowFade {
+  0% { opacity: 1; transform: scale(.5); }
+  70% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.06); }
+}
+#battleScreen.portalCardRevealScreen .battleParticipantCards,
+#battleScreen.battlePowerChangeScreen .battleParticipantCards {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+#battleScreen.portalCardRevealScreen .battleParticipantCard,
+#battleScreen.battlePowerChangeScreen .battleParticipantCard {
+  top: auto;
+  bottom: clamp(120px, 18vh, 180px);
+}
+.battleGPowerBonus {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+  color: #8fffd4;
+  font-size: clamp(13px, 2vw, 17px);
+  font-weight: 900;
+  text-shadow: 0 1px 5px #000, 0 0 12px #61ffc4;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 0);
+  pointer-events: none;
+}
+#battleScreen.battlePowerChangeScreen .battleGPowerBonus.is-visible { opacity: 1; }
+#battleScreen.battlePowerChangeScreen .battleGPowerBonus.is-fading { animation: portalGPowerBonusFade .3s ease-out forwards; }
+@keyframes portalGPowerBonusFade {
+  from { opacity: 1; transform: translate(-50%, 0); }
+  to { opacity: 0; transform: translate(-50%, -7px); }
+}
+#battleScreen.portalEffectDisplayScreen .battlePanel {
+  z-index: 2;
+  display: grid;
+  width: min(92vw, 780px);
+  max-height: min(76vh, 680px);
+  grid-template-columns: minmax(120px, 190px) minmax(0, 1fr);
+  grid-template-areas: "art header";
+  align-items: center;
+  gap: clamp(14px, 3vw, 28px);
+  overflow: hidden;
+  padding: clamp(16px, 3vw, 28px);
+  text-align: left;
+  animation: portalEffectBannerFade 1.5s ease-in forwards;
+}
+#battleScreen.portalEffectDisplayScreen #battleCardImage {
+  grid-area: art;
+  width: 100%;
+  max-height: 65vh;
+  margin: 0;
+  object-fit: contain;
+}
+#battleScreen.portalEffectDisplayScreen .battleHeader {
+  display: block;
+  grid-area: header;
+}
+#battleScreen.portalEffectDisplayScreen .battleIntro { display: block; }
+#battleScreen.portalEffectDisplayScreen #battleTitle {
+  margin: 0 0 10px;
+  font-size: clamp(18px, 3vw, 27px);
+  line-height: 1.15;
+  text-align: left;
+}
+#battleScreen.portalEffectDisplayScreen #battleDescription {
+  max-height: min(55vh, 480px);
+  margin: 0;
+  overflow-y: auto;
+  color: #d5e0f0;
+  font-size: clamp(12px, 1.7vw, 15px);
+  line-height: 1.55;
+  text-align: left;
+}
+#battleScreen.portalEffectDisplayScreen #battleTag,
+#battleScreen.portalEffectDisplayScreen #abilityConfirmSlot,
+#battleScreen.portalEffectDisplayScreen #battleDetails,
+#battleScreen.portalEffectDisplayScreen #battleChoices,
+#battleScreen.portalEffectDisplayScreen #battleStatus { display: none; }
+@keyframes portalEffectBannerFade {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(.98); }
+}
+.battleDetails { display: grid; gap: 8px; text-align: left; }
+.battleDetails article { padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px; background: #0a1425; color: #c9d8ed; font-size: 12px; line-height: 1.5; }
+.powerReveal { animation: powerReveal .65s ease-out both; }
+@keyframes powerReveal { from { opacity: 0; transform: scale(.9); border-color: #4ce7ff; box-shadow: 0 0 25px #4ce7ff66; } to { opacity: 1; transform: scale(1); } }
+.battleDetails article strong { display: block; margin-bottom: 4px; color: #fff; }
+.powerAdjustment { display: flex; align-items: center; gap: 6px; margin-top: 7px; color: #b9c9e1; font-size: 11px; }
+.powerAdjustment input { width: 78px; padding: 6px; border: 1px solid #496687; border-radius: 6px; background: #07101f; color: #fff; }
+@media (max-width: 800px) {
+  .matchTracker { flex-basis: min(185px, 28vw); width: min(185px, 28vw); min-width: 110px; padding: 6px; }
+  .matchTracker small { margin-bottom: 2px; font-size: 8px; }
+  .matchTracker strong { font-size: 14px; }
+  #pileStatus { max-height: 34px; margin-top: 2px; overflow: hidden; font-size: 8px; }
+  .top { gap: 6px; }
+}
+@media (max-width: 380px) {
+  .top { gap: 4px; }
+  .matchTracker { flex-basis: 86px; width: 86px; min-width: 86px; padding: 6px 3px; }
+  .matchTracker small { font-size: 7px; letter-spacing: 1px; }
+  .matchTracker strong { font-size: 12px; }
+  #pileStatus { display: none; }
+  .opponentStatus { min-width: 72px; padding: 6px 4px; }
+  .status { min-width: 105px; padding: 6px 5px; }
+  .status small { font-size: 7px; letter-spacing: 1px; }
+  #status { font-size: 10px; }
+}
+@media (max-width: 520px) {
+  .phaseChoices.bakuganChoices { grid-auto-columns: minmax(145px, 1fr); grid-auto-flow: column; grid-template-columns: none; overflow-x: auto; padding-bottom: 5px; }
+  .bakuganChoice { grid-template-columns: 52px minmax(0, 1fr); min-height: 78px; gap: 7px; padding: 7px; }
+  .bakuganChoiceArtwork { width: 52px; height: 60px; }
+  .bakuganChoiceCopy strong { font-size: 11px; }
+  .bakuganChoiceCopy small { font-size: 9px; }
+}
+.battleTrapMiniature {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  display: grid;
+  width: clamp(38px, 7vw, 58px);
+  aspect-ratio: 1;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(117, 190, 255, .55);
+  border-radius: 9px;
+  background: rgba(7, 14, 29, .96);
+  box-shadow: 0 5px 16px #000b;
+  transform: translateY(-50%);
+}
+.playerBattleCard .battleTrapMiniature { left: calc(100% + 6px); }
+.rivalBattleCard .battleTrapMiniature { right: calc(100% + 6px); }
+.battleTrapMiniature img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.playerBattleCard .battleTrapMiniature img { transform: scaleX(-1); }
+#battleScreen.trapChoiceScreen,
+#battleScreen.trapActivationScreen { background: rgba(2, 6, 16, .43); }
+#battleScreen.trapChoiceScreen { padding: 10px; }
+#battleScreen.trapPortalReviewScreen {
+  background: transparent;
+  pointer-events: none;
+}
+#battleScreen.trapChoiceScreen.trapPortalReviewScreen .battlePanel { display: none; }
+#battleScreen.trapChoiceScreen .battlePanel {
+  z-index: 2;
+  display: flex;
+  width: min(100%, 380px);
+  max-height: min(70vh, 360px);
+  flex-direction: column;
+  gap: 7px;
+  overflow: auto;
+  padding: 12px;
+  border-radius: 14px;
+  text-align: left;
+}
+#battleScreen.trapChoiceScreen #battleCardImage,
+#battleScreen.trapChoiceScreen #battleTag,
+#battleScreen.trapChoiceScreen #battleDetails { display: none; }
+#battleScreen.trapChoiceScreen .battleHeader { display: block; }
+#battleScreen.trapChoiceScreen .battleIntro { display: block; }
+#battleScreen.trapChoiceScreen #battleTitle {
+  margin: 0;
+  font-size: clamp(15px, 2.2vw, 18px);
+  line-height: 1.2;
+}
+#battleScreen.trapChoiceScreen #battleDescription { display: none; }
+#battleScreen.trapChoiceScreen #battleChoices {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 0;
+}
+#battleScreen.trapChoiceScreen #battleChoices > button {
+  min-height: 38px;
+  padding: 7px 10px;
+  font-size: 11px;
+}
+#battleScreen.trapChoiceScreen #battleChoices > .phaseChoice { text-align: center; }
+#battleScreen.trapChoiceScreen #battleStatus { min-height: 0; margin: 0; font-size: 10px; line-height: 1.3; }
+.trapChoicePanel {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #0a1425;
+}
+.trapChoiceImage {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.trapChoiceCopy { display: grid; min-width: 0; gap: 4px; }
+.trapChoiceCopy > strong { color: #fff; font-size: 12px; }
+.trapChoiceCopy > span { color: #b9c9e1; font-size: 10px; line-height: 1.3; }
+.trapChoiceAttributes { display: flex; flex-wrap: wrap; gap: 6px; }
+.trapChoiceAttribute { display: flex; align-items: center; gap: 4px; color: #dce5f5; font-size: 9px; }
+.trapChoiceAttribute .portalPowerCircle { width: 22px; height: 22px; }
+.phaseChoices.trapAttributeChoices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.phaseChoice.trapAttributeOption { min-height: 38px; align-items: center; flex-direction: row; justify-content: center; gap: 6px; padding: 6px 8px; text-align: center; }
+.phaseChoice.trapAttributeOption strong { font-size: 11px; }
+.phaseChoice.trapAttributeOption .portalPowerCircle { width: 25px; height: 25px; }
+#battleScreen.trapChoiceScreen .battleParticipantCards,
+#battleScreen.trapActivationScreen .battleParticipantCards {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+#battleScreen.trapChoiceScreen .battleParticipantCard { top: clamp(105px, 22vh, 185px); }
+#battleScreen.trapActivationScreen { padding: 0; pointer-events: none; }
+#battleScreen.trapActivationScreen .battlePanel { display: none; }
+#battleScreen.trapActivationScreen .battleParticipantCard { top: auto; bottom: clamp(120px, 18vh, 180px); }
+.trapActivationAnimation {
+  position: fixed;
+  z-index: 4;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: clamp(130px, 26vw, 260px);
+  aspect-ratio: 1;
+  place-items: center;
+  pointer-events: none;
+}
+.trapActivationAnimation img { display: block; width: 100%; height: 100%; object-fit: cover; filter: drop-shadow(0 10px 24px #000b); }
+.trapActivationAnimation.play { animation: trapBakuganReveal 1s linear both; }
+@keyframes trapBakuganReveal {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(.48); }
+  30% { opacity: 1; transform: translate(-50%, -50%) scale(.82); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.12); }
+}
+@media (max-width: 600px) {
+  .battleTrapMiniature { width: clamp(32px, 9vw, 44px); }
+  .playerBattleCard .battleTrapMiniature { left: calc(100% + 4px); }
+  .rivalBattleCard .battleTrapMiniature { right: calc(100% + 4px); }
+  #battleScreen.trapChoiceScreen .battlePanel { width: min(100%, 350px); max-height: min(70vh, 360px); padding: 10px; }
+  .trapChoicePanel { grid-template-columns: 50px minmax(0, 1fr); gap: 7px; padding: 7px; }
+  .trapChoiceCopy > strong { font-size: 11px; }
+  .trapChoiceCopy > span { font-size: 10px; }
+  .phaseChoices.trapAttributeChoices { gap: 5px; }
+  .phaseChoice.trapAttributeOption { min-height: 36px; gap: 4px; padding: 5px; font-size: 10px; }
+  .phaseChoice.trapAttributeOption .portalPowerCircle { width: 22px; height: 22px; }
+}
