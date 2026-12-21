@@ -587,10 +587,15 @@ const FIELD_FAR_Z = FIELD_CENTER_Z - FIELD_RADIUS;
 const field = new THREE.Group();
 field.position.z = FIELD_CENTER_Z;
 scene.add(field);
+
+const fieldDiskMaterial = mats.platform.clone();
+// Evita que la niebla oscurezca la plataforma circular. EDICION
+fieldDiskMaterial.fog = false;
 const fieldDisk = new THREE.Mesh(
   new THREE.CylinderGeometry(FIELD_RADIUS, FIELD_RADIUS, .35, 40),
-  mats.platform
+  fieldDiskMaterial
 );
+
 fieldDisk.position.y = -.09;
 fieldDisk.castShadow = true;
 fieldDisk.receiveShadow = true;
