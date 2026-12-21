@@ -1,0 +1,2843 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07101f">
+  <title>B-action!</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: #07101f;
+      color: #f4f7ff;
+      font-synthesis: none;
+      --muted: #9cabc5;
+      --orange: #ff6b35;
+      --line: rgba(159, 181, 218, .16);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 32%, rgba(43, 112, 183, .22), transparent 31%),
+        radial-gradient(ellipse at 50% 0%, rgba(45, 93, 151, .35), transparent 48%),
+        linear-gradient(155deg, #050915 0%, #09182c 58%, #07101f 100%);
+      overflow-x: hidden;
+    }
+
+    [hidden] { display: none !important; }
+    .page { width: min(1180px, calc(100% - 40px)); min-height: 100vh; margin: 0 auto; padding: 48px 0 56px; }
+    .screen { width: 100%; }
+    .start-screen {
+      display: grid;
+      min-height: calc(100vh - 104px);
+      align-content: center;
+      justify-items: center;
+      gap: 18px;
+      text-align: center;
+      position: relative;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(3.6rem, 11vw, 7.6rem);
+      line-height: .82;
+      letter-spacing: -.07em;
+      text-shadow: 0 8px 45px rgba(46, 156, 231, .28), 0 3px 0 rgba(255, 107, 53, .16);
+      position: relative;
+      z-index: 1;
+    }
+    h1 span { color: var(--orange); }
+    .start-subtitle {
+      margin: 8px 0 4px;
+      color: #b9cbe6;
+      font-size: clamp(.78rem, 1.8vw, 1.05rem);
+      letter-spacing: .34em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 1;
+    }
+    .start-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; position: relative; z-index: 1; }
+    .start-actions .start-button {
+      min-width: 210px;
+      height: 54px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, .28);
+    }
+    #english-button {
+      min-width: 210px;
+      height: 54px;
+      padding: 8px 22px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .start-actions #create-team-button {
+      background: #173253;
+      border-color: rgba(118, 183, 255, .42);
+    }
+    .start-actions #create-team-button:hover { background: #214973; }
+    .copyright-footer {
+      position: fixed;
+      right: 14px;
+      bottom: 8px;
+      z-index: 20;
+      opacity: .2;
+      font-size: 9px;
+      line-height: 1;
+    }
+    .copyright-footer a { color: #dce5f5; text-decoration: none; }
+    .copyright-footer a:hover, .copyright-footer a:focus-visible { text-decoration: underline; }
+    .stage-heading { margin: 0 0 26px; text-align: center; }
+    .stage-heading h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+    .intro { margin: 10px 0 0; color: var(--muted); font-size: 1rem; }
+    .roster {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(14, 25, 44, .88);
+      box-shadow: 0 18px 55px rgba(0, 0, 0, .22);
+    }
+    .roster { padding: 22px; }
+    .roster-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
+    h2 { margin: 0; font-size: 1.05rem; }
+    .count { color: var(--muted); font-size: .82rem; white-space: nowrap; }
+    .search-wrap { position: relative; margin-bottom: 16px; }
+    .search-wrap::before {
+      content: "";
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      border: 1.6px solid #8191ad;
+      border-radius: 50%;
+      transform: translateY(-60%);
+    }
+    .search-wrap::after {
+      content: "";
+      position: absolute;
+      left: 28px;
+      top: 26px;
+      width: 6px;
+      height: 1.6px;
+      background: #8191ad;
+      transform: rotate(45deg);
+    }
+    .bakugan-browse { margin-top: 14px; }
+    .bakugan-browse summary {
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #0a1425;
+      color: #dce5f5;
+      cursor: pointer;
+      font-size: .86rem;
+      font-weight: 700;
+      list-style: none;
+    }
+    .bakugan-browse summary::-webkit-details-marker { display: none; }
+    .bakugan-browse summary::after { content: "+"; float: right; color: var(--orange); font-size: 1rem; }
+    .bakugan-browse[open] summary { border-color: var(--line); border-radius: 10px 10px 0 0; }
+    .bakugan-browse[open] summary::after { content: "−"; }
+    .bakugan-browse .grid { padding-top: 12px; }
+    #search {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px 0 42px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      outline: none;
+      background: #0a1425;
+      color: #f4f7ff;
+      font: inherit;
+    }
+    #search::placeholder { color: #7e8ba2; }
+    #search:focus { border-color: rgba(255, 107, 53, .72); box-shadow: 0 0 0 3px rgba(255, 107, 53, .1); }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .bakugan {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 68px;
+      padding: 9px 10px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      background: #111e32;
+      color: #dce5f5;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .16s ease, background .16s ease, transform .16s ease;
+    }
+    .bakugan:hover { border-color: rgba(255, 107, 53, .42); background: #17263d; transform: translateY(-1px); }
+    .bakugan[aria-pressed="true"] { border-color: var(--orange); background: rgba(255, 107, 53, .13); color: #fff; }
+    .toy-image {
+      display: grid;
+      flex: 0 0 48px;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #0a1425;
+    }
+    .toy-image img { width: 100%; height: 100%; object-fit: contain; }
+    .toy-image-placeholder {
+      padding: 3px;
+      color: var(--muted);
+      font-size: .58rem;
+      line-height: 1.15;
+      text-align: center;
+    }
+    .number { color: #8090aa; font-size: .72rem; font-variant-numeric: tabular-nums; }
+    .name { min-width: 0; font-size: .83rem; font-weight: 650; line-height: 1.25; }
+    .image-source { margin: 0 2px 8px; color: var(--muted); font-size: .75rem; }
+    .empty { grid-column: 1 / -1; padding: 30px 12px; color: var(--muted); text-align: center; }
+    .selection-count { color: var(--muted); font-size: .85rem; }
+    .team-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-bottom: 16px; }
+    .team-slot {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas: "number name remove" "image image image" "attribute attribute attribute";
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      min-height: 54px;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #0a1425;
+    }
+    .team-slot-number { grid-area: number; color: #8090aa; font-size: .72rem; font-variant-numeric: tabular-nums; }
+    .team-slot-name { grid-area: name; min-width: 0; font-size: .8rem; font-weight: 650; line-height: 1.3; overflow-wrap: anywhere; }
+    .team-slot-empty { color: #75839b; font-size: .76rem; font-weight: 400; }
+    .team-slot-image {
+      display: grid;
+      grid-area: image;
+      justify-self: center;
+      width: 82px;
+      height: 82px;
+      margin-top: 4px;
+      padding: 0;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      cursor: zoom-in;
+    }
+    .team-slot-image .toy-image { width: 100%; height: 100%; }
+    .team-slot-image:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+    .team-slot-image:disabled { cursor: wait; }
+    .team-slot-attribute {
+      grid-area: attribute;
+      width: 100%;
+      min-width: 0;
+      padding: 7px 8px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #111e32;
+      color: #dce5f5;
+      font: inherit;
+      font-size: .72rem;
+    }
+    .team-remove {
+      grid-area: remove;
+      padding: 4px 0 4px 4px;
+      border: 0;
+      background: transparent;
+      color: #ffad8d;
+      font: inherit;
+      font-size: .68rem;
+      cursor: pointer;
+    }
+    .team-remove:hover { color: #fff; }
+    .stage-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
+    .primary-button {
+      min-height: 48px;
+      padding: 12px 22px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--orange);
+      color: #fff;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background .16s ease, transform .16s ease, opacity .16s ease;
+    }
+    .primary-button:hover:not(:disabled) { background: #ff8054; transform: translateY(-1px); }
+    .primary-button:disabled { cursor: not-allowed; opacity: .42; }
+    .secondary-button {
+      min-height: 48px;
+      padding: 12px 22px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #111e32;
+      color: #dce5f5;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .16s ease, border-color .16s ease;
+    }
+    .secondary-button:hover { border-color: rgba(159, 181, 218, .38); background: #17263d; }
+    .secondary-button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+    .language-hint { display: block; margin-top: 4px; font-size: 10px; line-height: 1.1; opacity: .95; }
+    .start-button { min-width: 190px; font-size: 1.05rem; }
+    .selection-status { min-height: 24px; margin: 12px 0 0; color: var(--muted); text-align: center; font-size: .82rem; }
+
+    .portal-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .portal-group, .ability-group, .review-group {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(14, 25, 44, .88);
+    }
+    .portal-group { display: grid; align-content: start; gap: 10px; }
+    .portal-group h2 { font-size: .95rem; }
+    .portal-selection-label { font-size: .82rem; font-weight: 700; }
+    .portal-group select {
+      width: 100%;
+      min-height: 46px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #0a1425;
+      color: #f4f7ff;
+      font: inherit;
+    }
+    .portal-group select:focus { outline: 2px solid rgba(255, 107, 53, .55); outline-offset: 1px; }
+    .portal-selection-preview {
+      display: grid;
+      gap: 8px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #0a1425;
+    }
+    .portal-selection-preview figure { margin: 0; }
+    .portal-selection-preview .portal-card-image { height: 150px; }
+    .portal-selection-image {
+      display: grid;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      border-radius: 5px;
+      background: transparent;
+      color: inherit;
+      cursor: zoom-in;
+    }
+    .portal-selection-image:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+    .portal-selection-image:disabled { cursor: wait; }
+    .portal-selection-preview figcaption { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 8px; color: #dce5f5; font-size: .82rem; font-weight: 700; text-align: center; }
+    .portal-selection-empty { display: grid; min-height: 150px; place-items: center; color: var(--muted); font-size: .78rem; text-align: center; }
+    .portal-card-remove {
+      padding: 4px 0 4px 4px;
+      border: 0;
+      background: transparent;
+      color: #ffad8d;
+      font: inherit;
+      font-size: .68rem;
+      cursor: pointer;
+    }
+    .portal-card-remove:hover { color: #fff; }
+    .portal-card-remove:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+    .portal-search {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #0a1425;
+      color: #f4f7ff;
+      font: inherit;
+      font-size: .82rem;
+    }
+    .portal-search:focus { outline: 2px solid rgba(255, 107, 53, .55); outline-offset: 1px; }
+    .portal-browser { margin-top: 2px; }
+    .portal-browser summary {
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #0a1425;
+      color: #dce5f5;
+      cursor: pointer;
+      font-size: .8rem;
+      font-weight: 700;
+      list-style: none;
+    }
+    .portal-browser summary::-webkit-details-marker { display: none; }
+    .portal-browser summary::after { content: "+"; float: right; color: var(--orange); }
+    .portal-browser[open] summary { border-radius: 9px 9px 0 0; }
+    .portal-browser[open] summary::after { content: "−"; }
+    .portal-card-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      max-height: 390px;
+      overflow: auto;
+      padding: 9px;
+      border: 1px solid var(--line);
+      border-top: 0;
+      border-radius: 0 0 9px 9px;
+      background: rgba(5, 12, 24, .45);
+    }
+    .portal-card-option {
+      display: grid;
+      grid-template-rows: 100px auto;
+      align-content: start;
+      gap: 7px;
+      min-width: 0;
+      padding: 7px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #0a1425;
+      color: #dce5f5;
+      font: inherit;
+      font-size: .72rem;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+      text-align: center;
+      cursor: pointer;
+    }
+    .portal-card-option[aria-pressed="true"] { border-color: var(--orange); background: rgba(255, 107, 53, .13); color: #fff; }
+    .portal-card-image {
+      display: grid;
+      place-items: center;
+      min-width: 0;
+      overflow: hidden;
+      border-radius: 5px;
+      background: #111e32;
+    }
+    .portal-card-image img { width: 100%; height: 100%; object-fit: contain; }
+    .portal-card-image-placeholder { padding: 5px; color: var(--muted); font-size: .65rem; }
+    .portal-card-empty { grid-column: 1 / -1; padding: 14px 6px; color: var(--muted); font-size: .8rem; text-align: center; }
+    .portal-pagination {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-top: 0;
+      border-radius: 0 0 9px 9px;
+      background: rgba(5, 12, 24, .45);
+    }
+    .portal-page-button {
+      padding: 6px 9px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #111e32;
+      color: #dce5f5;
+      font: inherit;
+      font-size: .72rem;
+      cursor: pointer;
+    }
+    .portal-page-button:disabled { cursor: not-allowed; opacity: .42; }
+    .portal-page-label { color: var(--muted); font-size: .72rem; text-align: center; }
+
+    .ability-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 14px; }
+    .ability-group { min-width: 0; padding: 16px; }
+    .ability-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .ability-heading h2 { font-size: 1rem; }
+    .ability-count { color: var(--muted); font-size: .82rem; white-space: nowrap; }
+    .ability-selection-preview {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .ability-selection-preview.is-empty { grid-template-columns: 1fr; }
+    .ability-selected-card {
+      display: grid;
+      align-content: start;
+      gap: 6px;
+      min-width: 0;
+      margin: 0;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #0a1425;
+    }
+    .ability-selected-card .portal-card-image { height: 125px; grid-template-rows: minmax(0, 1fr); }
+    .ability-selected-card figcaption { display: grid; justify-items: center; gap: 3px; color: #dce5f5; font-size: .76rem; font-weight: 700; text-align: center; overflow-wrap: anywhere; }
+    .ability-selected-card .portal-card-remove { font-size: .76rem; }
+    .ability-selection-empty {
+      display: grid;
+      min-height: 140px;
+      place-items: center;
+      padding: 8px;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: .78rem;
+      text-align: center;
+    }
+    .ability-selection-preview.is-empty .ability-selection-empty { min-height: 104px; }
+    .ability-group .portal-search { min-height: 44px; padding: 8px 10px; font-size: .82rem; }
+    .ability-group .portal-browser summary { padding: 10px 11px; font-size: .8rem; }
+    .ability-card-list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 200px; }
+    .ability-card-option {
+      min-width: 0;
+      min-height: 42px;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #0a1425;
+      color: #dce5f5;
+      font: inherit;
+      font-size: .82rem;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+      text-align: left;
+      cursor: pointer;
+    }
+    .ability-card-option:hover:not(:disabled) { border-color: rgba(255, 107, 53, .42); background: #17263d; }
+    .ability-card-option[aria-pressed="true"] { border-color: var(--orange); background: rgba(255, 107, 53, .13); color: #fff; }
+    .ability-card-option:disabled { cursor: not-allowed; opacity: .48; }
+
+    .review-grid { display: grid; gap: 14px; }
+    .review-group h2 { margin-bottom: 12px; }
+    .review-group h3 { margin: 14px 0 8px; font-size: .88rem; }
+    .review-group h3:first-of-type { margin-top: 0; }
+    .review-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .review-list li {
+      display: grid;
+      grid-template-columns: 90px minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      min-height: 126px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #0a1425;
+      color: #dce5f5;
+      font-size: .84rem;
+    }
+    .review-item-media { display: grid; width: 90px; height: 106px; place-items: center; overflow: hidden; border-radius: 6px; background: #111e32; }
+    .review-item-media img { width: 100%; height: 100%; object-fit: contain; }
+    .review-item-placeholder { padding: 6px; color: var(--muted); font-size: .68rem; text-align: center; }
+    .review-item-copy { display: grid; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
+    .review-item-copy small { color: var(--muted); }
+    .review-download-status { margin-top: 10px; }
+    .bakugan-image-dialog {
+      width: min(92vw, 680px);
+      max-width: none;
+      max-height: 92vh;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #0e192c;
+      color: #f4f7ff;
+      box-shadow: 0 20px 70px rgba(0, 0, 0, .55);
+    }
+    .bakugan-image-dialog.portal-image-dialog { width: min(90vw, 620px); }
+    .bakugan-image-dialog::backdrop { background: rgba(0, 0, 0, .78); }
+    .bakugan-image-dialog img {
+      display: block;
+      width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .bakugan-image-dialog.portal-image-dialog img { max-height: 68vh; }
+    .bakugan-image-dialog p { margin: 12px 0 0; text-align: center; font-weight: 650; }
+    .portal-card-details { margin-top: 16px; }
+    .portal-effect-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: start;
+      gap: 12px;
+      text-align: left;
+    }
+    .portal-effect-copy { min-width: 0; }
+    .portal-effect-copy strong { display: block; margin-bottom: 5px; font-size: .78rem; }
+    .portal-effect-copy span { color: #dce5f5; font-size: .82rem; line-height: 1.45; }
+    .portal-effect-divider { color: #8090aa; font-size: 1.1rem; }
+    .portal-effect-source { margin: 10px 0 14px !important; color: var(--muted); font-size: .72rem; font-weight: 400 !important; }
+    .portal-effect-source a { color: #9dc8ff; }
+    .portal-attribute-values { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .portal-attribute-value { display: grid; justify-items: center; gap: 5px; color: #dce5f5; font-size: .68rem; }
+    .portal-attribute-circle {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 2px solid rgba(255, 255, 255, .4);
+      border-radius: 50%;
+      background-image:
+        linear-gradient(rgba(0, 0, 0, .14), rgba(0, 0, 0, .14)),
+        url("./spritesheet_pyrus_aquos_ventus_subterra_darkus_haos.png");
+      background-repeat: no-repeat;
+      background-size: auto, 300% 200%;
+      color: #fff;
+      font-size: .9rem;
+      font-weight: 750;
+      -webkit-text-stroke: 1.2px #173253;
+      paint-order: stroke fill;
+      text-shadow:
+        -1px -1px 0 #173253, 0 -1px 0 #173253, 1px -1px 0 #173253,
+        1px 0 0 #173253, 1px 1px 0 #173253, 0 1px 0 #173253,
+        -1px 1px 0 #173253, -1px 0 0 #173253;
+    }
+    .portal-attribute-circle.four-digit-power { font-size: .68rem; }
+    .portal-attribute-circle.pyrus { background-color: #d83a34; background-position: 0 0, 0 0; }
+    .portal-attribute-circle.aquos { background-color: #2775c7; background-position: 0 0, 50% 0; }
+    .portal-attribute-circle.ventus { background-color: #27924e; background-position: 0 0, 100% 0; }
+    .portal-attribute-circle.subterra { background-color: #8c5a35; background-position: 0 0, 0 100%; }
+    .portal-attribute-circle.darkus { background-color: #171820; background-position: 0 0, 50% 100%; }
+    .portal-attribute-circle.haos { background-color: #ecebdc; background-position: 0 0, 100% 100%; }
+    .bakugan-image-dialog-close {
+      display: block;
+      margin: 0 0 12px auto;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #111e32;
+      color: #f4f7ff;
+      font: inherit;
+      cursor: pointer;
+    }
+    .bakugan-image-dialog-close:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+    @media (max-width: 620px) {
+      .page { width: min(100% - 24px, 1180px); padding-top: 32px; }
+      .start-screen { min-height: calc(100vh - 64px); gap: 14px; }
+      .start-actions { width: 100%; }
+      .start-actions .start-button { width: min(280px, 100%); min-width: 0; }
+      #english-button { width: min(280px, 100%); min-width: 0; }
+      .roster { padding: 16px 12px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+      .bakugan { min-height: 62px; gap: 6px; padding: 7px; }
+      .toy-image { flex-basis: 40px; width: 40px; height: 40px; }
+      .name { font-size: .78rem; }
+      .roster-head { padding: 0 3px; }
+      .team-slots { grid-template-columns: 1fr; }
+      .portal-groups { grid-template-columns: 1fr; }
+      .ability-groups { grid-template-columns: 1fr; }
+      .portal-effect-row { gap: 7px; }
+      .portal-attribute-values { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+      .portal-attribute-circle { width: min(100%, 42px); height: auto; aspect-ratio: 1; font-size: .8rem; }
+      .portal-attribute-value { font-size: .58rem; }
+    }
+    @media (min-width: 621px) and (max-width: 900px) {
+      .ability-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ability-group:last-child { grid-column: 1 / -1; width: calc((100% - 14px) / 2); justify-self: center; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="screen start-screen" id="start-screen">
+      <h1>B-action!</h1>
+      <p class="start-subtitle">Peleadores de Arena</p>
+      <div class="start-actions">
+        <button class="primary-button start-button" id="start-button" type="button">Jugar</button>
+        <button class="primary-button start-button" id="create-team-button" type="button">Crear equipo</button>
+        <button class="secondary-button" id="english-button" type="button" aria-label="Cambiar a inglés">
+          <span>English</span>
+          <small class="language-hint">(Cambiar de idioma)</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="screen" id="bakugan-screen" hidden>
+      <header class="stage-heading">
+        <h1>Elige tus Bakugan</h1>
+        <p class="intro">Selecciona exactamente 3 Bakugan y un atributo para cada uno.</p>
+        <p class="image-source">Las imágenes se cargan localmente desde los spritesheets transparentes.</p>
+      </header>
+      <div class="roster">
+        <div class="roster-head">
+          <h2 id="roster-title">Bakugan disponibles</h2>
+          <div class="selection-count">
+            <span id="team-count">0/3 seleccionados</span>
+            <span aria-hidden="true"> · </span>
+            <span id="count">54 Bakugan</span>
+          </div>
+        </div>
+        <div class="team-slots" id="team-slots" role="list" aria-label="Bakugan seleccionados"></div>
+        <div class="search-wrap">
+          <input id="search" type="search" placeholder="Buscar Bakugan..." autocomplete="off" aria-label="Buscar Bakugan">
+        </div>
+        <details class="bakugan-browse" id="bakugan-browse">
+          <summary id="bakugan-browse-label">Explorar todos los Bakugan (54)</summary>
+          <div class="grid" id="bakugan-list"></div>
+        </details>
+      </div>
+      <p class="selection-status" id="team-status" aria-live="polite">Elige exactamente 3 Bakugan para continuar.</p>
+      <div class="stage-actions">
+        <button class="secondary-button" id="back-to-start" type="button">Volver al inicio</button>
+        <button class="primary-button" id="continue-to-traps" type="button" disabled>Continuar con Trampas Bakugan</button>
+      </div>
+    </section>
+
+    <section class="screen" id="trap-screen" hidden>
+      <header class="stage-heading">
+        <h1>Elige tu Trampa Bakugan</h1>
+        <p class="intro">Selecciona una Trampa Bakugan para tu equipo.</p>
+        <p class="image-source">Las imágenes se cargan localmente desde el spritesheet de Trampas Bakugan.</p>
+      </header>
+      <div class="roster">
+        <div class="roster-head">
+          <h2>Trampas Bakugan disponibles</h2>
+          <div class="selection-count" id="trap-count">0/1 seleccionada</div>
+        </div>
+        <div class="grid" id="trap-list" role="group" aria-label="Trampas Bakugan disponibles"></div>
+      </div>
+      <p class="selection-status" id="trap-status" aria-live="polite">Elige una Trampa Bakugan para continuar.</p>
+      <div class="stage-actions">
+        <button class="secondary-button" id="back-to-bakugan" type="button">Volver a elegir Bakugan</button>
+        <button class="primary-button" id="continue-to-portals" type="button" disabled>Continuar con cartas Portal</button>
+      </div>
+    </section>
+
+    <section class="screen" id="portal-screen" hidden>
+      <header class="stage-heading">
+        <h1>Cartas Portal</h1>
+        <p class="intro">Elige una carta de cada tipo. Busca por nombre o explora la lista para ver sus imágenes.</p>
+      </header>
+      <div class="portal-groups">
+        <section class="portal-group" aria-labelledby="bronze-title">
+          <h2 class="bronze-label" id="bronze-title">Bronce</h2>
+          <label class="portal-selection-label" for="bronze-card">Carta elegida</label>
+          <select id="bronze-card"><option value="">Elige una carta de bronce</option></select>
+          <div class="portal-selection-preview" id="bronze-selected-preview" aria-live="polite">
+            <span class="portal-selection-empty">Elige una carta para ver su imagen.</span>
+          </div>
+          <input class="portal-search" id="bronze-search" type="search" placeholder="Buscar cartas de bronce..." autocomplete="off" aria-label="Buscar cartas de Bronce">
+          <details class="portal-browser" id="bronze-browser">
+            <summary id="bronze-browser-label"></summary>
+            <div class="portal-card-list" id="bronze-card-list"></div>
+            <nav class="portal-pagination" id="bronze-pagination" aria-label="Paginación de cartas de Bronce" hidden>
+              <button class="portal-page-button" id="bronze-previous-page" type="button">Anterior</button>
+              <span class="portal-page-label" id="bronze-page-label" aria-live="polite"></span>
+              <button class="portal-page-button" id="bronze-next-page" type="button">Siguiente</button>
+            </nav>
+          </details>
+        </section>
+        <section class="portal-group" aria-labelledby="silver-title">
+          <h2 class="silver-label" id="silver-title">Plata</h2>
+          <label class="portal-selection-label" for="silver-card">Carta elegida</label>
+          <select id="silver-card"><option value="">Elige una carta de plata</option></select>
+          <div class="portal-selection-preview" id="silver-selected-preview" aria-live="polite">
+            <span class="portal-selection-empty">Elige una carta para ver su imagen.</span>
+          </div>
+          <input class="portal-search" id="silver-search" type="search" placeholder="Buscar cartas de plata..." autocomplete="off" aria-label="Buscar cartas de Plata">
+          <details class="portal-browser" id="silver-browser">
+            <summary id="silver-browser-label"></summary>
+            <div class="portal-card-list" id="silver-card-list"></div>
+            <nav class="portal-pagination" id="silver-pagination" aria-label="Paginación de cartas de Plata" hidden>
+              <button class="portal-page-button" id="silver-previous-page" type="button">Anterior</button>
+              <span class="portal-page-label" id="silver-page-label" aria-live="polite"></span>
+              <button class="portal-page-button" id="silver-next-page" type="button">Siguiente</button>
+            </nav>
+          </details>
+        </section>
+        <section class="portal-group" aria-labelledby="gold-title">
+          <h2 class="gold-label" id="gold-title">Oro</h2>
+          <label class="portal-selection-label" for="gold-card">Carta elegida</label>
+          <select id="gold-card"><option value="">Elige una carta de oro</option></select>
+          <div class="portal-selection-preview" id="gold-selected-preview" aria-live="polite">
+            <span class="portal-selection-empty">Elige una carta para ver su imagen.</span>
+          </div>
+          <input class="portal-search" id="gold-search" type="search" placeholder="Buscar cartas de oro..." autocomplete="off" aria-label="Buscar cartas de Oro">
+          <details class="portal-browser" id="gold-browser">
+            <summary id="gold-browser-label"></summary>
+            <div class="portal-card-list" id="gold-card-list"></div>
+            <nav class="portal-pagination" id="gold-pagination" aria-label="Paginación de cartas de Oro" hidden>
+              <button class="portal-page-button" id="gold-previous-page" type="button">Anterior</button>
+              <span class="portal-page-label" id="gold-page-label" aria-live="polite"></span>
+              <button class="portal-page-button" id="gold-next-page" type="button">Siguiente</button>
+            </nav>
+          </details>
+        </section>
+      </div>
+      <div class="stage-actions">
+        <button class="secondary-button" id="back-to-traps" type="button">Volver a elegir Trampa Bakugan</button>
+        <button class="primary-button" id="continue-to-abilities" type="button" disabled>Continuar con Cartas de Habilidad</button>
+      </div>
+    </section>
+
+    <section class="screen" id="ability-screen" hidden>
+      <header class="stage-heading">
+        <h1>Cartas de Habilidad</h1>
+        <p class="intro">Elige exactamente dos cartas de cada color.</p>
+      </header>
+      <div class="ability-groups">
+        <section class="ability-group" aria-labelledby="red-title">
+          <div class="ability-heading">
+            <h2 id="red-title">Cartas Rojas</h2>
+            <span class="ability-count" id="red-count">0/2</span>
+          </div>
+          <div class="ability-selection-preview" id="red-selected-preview" aria-live="polite"></div>
+          <input class="portal-search" id="red-search" type="search" placeholder="Buscar cartas rojas..." autocomplete="off" aria-label="Buscar cartas de Habilidad Rojas">
+          <details class="portal-browser" id="red-browser">
+            <summary id="red-browser-label">Explorar cartas rojas</summary>
+            <div class="portal-card-list ability-card-list" id="red-card-list"></div>
+            <nav class="portal-pagination" id="red-pagination" aria-label="Paginación de cartas rojas" hidden>
+              <button class="portal-page-button" id="red-previous-page" type="button">Anterior</button>
+              <span class="portal-page-label" id="red-page-label" aria-live="polite"></span>
+              <button class="portal-page-button" id="red-next-page" type="button">Siguiente</button>
+            </nav>
+          </details>
+        </section>
+        <section class="ability-group" aria-labelledby="green-title">
+          <div class="ability-heading">
+            <h2 id="green-title">Cartas Verdes</h2>
+            <span class="ability-count" id="green-count">0/2</span>
+          </div>
+          <div class="ability-selection-preview" id="green-selected-preview" aria-live="polite"></div>
+          <input class="portal-search" id="green-search" type="search" placeholder="Buscar cartas verdes..." autocomplete="off" aria-label="Buscar cartas de Habilidad Verdes">
+          <details class="portal-browser" id="green-browser">
+            <summary id="green-browser-label">Explorar cartas verdes</summary>
+            <div class="portal-card-list ability-card-list" id="green-card-list"></div>
+            <nav class="portal-pagination" id="green-pagination" aria-label="Paginación de cartas verdes" hidden>
+              <button class="portal-page-button" id="green-previous-page" type="button">Anterior</button>
+              <span class="portal-page-label" id="green-page-label" aria-live="polite"></span>
+              <button class="portal-page-button" id="green-next-page" type="button">Siguiente</button>
+            </nav>
+          </details>
+        </section>
+        <section class="ability-group" aria-labelledby="blue-title">
+          <div class="ability-heading">
+            <h2 id="blue-title">Cartas Azules (Grises)</h2>
+            <span class="ability-count" id="blue-count">0/2</span>
+          </div>
+          <div class="ability-selection-preview" id="blue-selected-preview" aria-live="polite"></div>
+          <input class="portal-search" id="blue-search" type="search" placeholder="Buscar cartas azules (grises)..." autocomplete="off" aria-label="Buscar cartas de Habilidad Azules (Grises)">
+          <details class="portal-browser" id="blue-browser">
+            <summary id="blue-browser-label">Explorar cartas azules (grises)</summary>
+            <div class="portal-card-list ability-card-list" id="blue-card-list"></div>
+            <nav class="portal-pagination" id="blue-pagination" aria-label="Paginación de cartas azules (grises)" hidden>
+              <button class="portal-page-button" id="blue-previous-page" type="button">Anterior</button>
+              <span class="portal-page-label" id="blue-page-label" aria-live="polite"></span>
+              <button class="portal-page-button" id="blue-next-page" type="button">Siguiente</button>
+            </nav>
+          </details>
+        </section>
+      </div>
+      <div class="stage-actions">
+        <button class="secondary-button" id="back-to-portals" type="button">Volver a Cartas Portal</button>
+        <button class="primary-button" id="continue-to-review" type="button" disabled>Continuar y revisar equipo</button>
+      </div>
+    </section>
+
+    <section class="screen" id="review-screen" hidden>
+      <header class="stage-heading">
+        <h1>Equipo elegido</h1>
+        <p class="intro">Revisa tus Bakugan, tu Trampa Bakugan y tus cartas.</p>
+      </header>
+      <div class="review-grid">
+        <section class="review-group" aria-labelledby="review-team-title">
+          <h2 id="review-team-title">Bakugan</h2>
+          <ul class="review-list" id="review-team"></ul>
+        </section>
+        <section class="review-group" aria-labelledby="review-trap-title">
+          <h2 id="review-trap-title">Trampa Bakugan</h2>
+          <ul class="review-list" id="review-trap"></ul>
+        </section>
+        <section class="review-group" aria-labelledby="review-portals-title">
+          <h2 id="review-portals-title">Cartas Portal</h2>
+          <h3>Bronce</h3><ul class="review-list" id="review-bronze"></ul>
+          <h3>Plata</h3><ul class="review-list" id="review-silver"></ul>
+          <h3>Oro</h3><ul class="review-list" id="review-gold"></ul>
+        </section>
+        <section class="review-group" aria-labelledby="review-abilities-title">
+          <h2 id="review-abilities-title">Cartas de Habilidad</h2>
+          <h3>Rojas</h3><ul class="review-list" id="review-red"></ul>
+          <h3>Verdes</h3><ul class="review-list" id="review-green"></ul>
+          <h3>Azules (Grises)</h3><ul class="review-list" id="review-blue"></ul>
+        </section>
+      </div>
+      <div class="stage-actions">
+        <button class="secondary-button" id="back-to-abilities" type="button">Volver a Cartas de Habilidad</button>
+        <button class="secondary-button" id="download-team-json" type="button" disabled>Descargar equipo JSON</button>
+        <button class="primary-button" id="download-team" type="button" disabled>Descargar equipo</button>
+      </div>
+      <p class="selection-status review-download-status" id="download-status" role="status" aria-live="polite">El PNG descargado incluirá un código QR local con los datos del equipo.</p>
+    </section>
+  </main>
+  <footer class="copyright-footer"><a href="./derechos_de_autor.txt">Todos los derechos reservados.</a></footer>
+  <dialog class="bakugan-image-dialog" id="bakugan-image-dialog" aria-labelledby="bakugan-image-caption">
+    <button class="bakugan-image-dialog-close" id="bakugan-image-dialog-close" type="button">Cerrar</button>
+    <img id="bakugan-image-dialog-picture" alt="">
+    <p id="bakugan-image-caption"></p>
+    <div class="portal-card-details" id="portal-card-details" hidden>
+      <div class="portal-effect-row">
+        <div class="portal-effect-copy">
+          <strong>English</strong>
+          <span id="portal-card-effect-en"></span>
+        </div>
+        <span class="portal-effect-divider" aria-hidden="true">|</span>
+        <div class="portal-effect-copy">
+          <strong>Español</strong>
+          <span id="portal-card-effect-es"></span>
+        </div>
+      </div>
+      <p class="portal-effect-source">(<span id="portal-card-effect-source-label">Texto resumido, revisar efecto original en:</span> <a id="portal-card-source-link" target="_blank" rel="noopener noreferrer">Bakugan Wiki</a>)</p>
+      <div class="portal-attribute-values" id="portal-attribute-values" aria-label="Puntos de G-Power por atributo"></div>
+    </div>
+  </dialog>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.5.2/qrcode.min.js" integrity="sha512-c3HC2N32Up+KwxhFN2dZkoDWSdxWqwzDJCnroUffjS/HBQHf5Ou1uFpqIT0rOIJ5fW8TxHmUpCDndH2A6xNhpQ==" crossorigin="anonymous"></script>
+  <script src="./portal_bronze_card_data.js?v=bronze-docx-4"></script>
+  <script src="./portal_silver_card_data.js?v=docx-1"></script>
+  <script src="./portal_gold_card_data.js?v=docx-1"></script>
+  <script src="./portal_bronze_spritesheet.js?v=bronze-docx-2"></script>
+  <script src="./portal_silver_spritesheet.js?v=docx-1"></script>
+  <script src="./portal_gold_spritesheet.js?v=docx-1"></script>
+  <script src="./red_ability_spritesheet.js?v=red-ability-original-1"></script>
+  <script src="./red_ability_card_data.js?v=red-effects-docx-4"></script>
+  <script src="./blue_ability_spritesheet.js?v=blue-ability-original-3-highres"></script>
+  <script src="./blue_ability_card_data.js?v=blue-effects-docx-1"></script>
+  <script src="./green_ability_spritesheet.js?v=green-ability-original-2-highres"></script>
+  <script src="./green_ability_card_data.js?v=green-effects-docx-2"></script>
+  <script src="./portal_card_images.js?v=tiers-green-1"></script>
+  <script>
+    const bakugan = [
+      "Dragonoid", "Centipoid", "Falconeer", "Fear Ripper", "Gorem", "Griffon",
+      "Juggernoid", "Laserman", "Reaper", "Robotallion", "Saurus", "Serpenoid",
+      "Stinglash", "Tigrerra", "Cycloid", "Gargonoid", "Hynoid", "Manion",
+      "Mantris", "Siege", "Terrorclaw", "Tuskor", "Blade Tigrerra", "Preyas",
+      "Preyas Diablo",
+      "Hammer Gorem", "Limulus", "Ravenoid", "Storm Skyress", "Warius", "Wormquake",
+      "Bee Striker", "El Condor", "Fourtress", "Harpus", "Monarus", "Rattleoid",
+      "Sirenoid", "Tentaclear", "Apollonir", "Clayf", "Exedra", "Frosch",
+      "Lars Lion", "Naga", "Oberus", "Wavern", "Delta Dragonoid", "Infinity Dragonoid",
+      "Dual Hydranoid", "Hydranoid", "Alpha Hydranoid", "Preyas Angelo",
+      "Preyas II Angelo + Diablo", "Skyress"
+    ];
+
+    const bakuganTraps = [
+      { name: "Scorpion", attribute: "Pyrus", cell: 1 },
+      { name: "Scorpion", attribute: "Haos", cell: 2 },
+      { name: "Scorpion", attribute: "Darkus", cell: 3 },
+      { name: "Scorpion", attribute: "Subterra", cell: 4 },
+      { name: "Scorpion", attribute: "Ventus", cell: 5 },
+      { name: "Scorpion", attribute: "Aquos", cell: 6 }
+    ];
+
+    const cards = {
+      red: [...window.getBakuganRedAbilityCardNames()],
+      green: [...window.getBakuganGreenAbilityCardNames()],
+      blue: [...window.getBakuganBlueAbilityCardNames()],
+      bronze: [
+        "Catch-Up", "G-Power Exchange", "Bakugan Swap", "Card Force", "Pounce", "Drag", "Lockdown",
+        "Earth, Wind & Fire", "River Styx", "G-Power Swap", "Lift", "Drain Power", "Special Help",
+        "Sting", "Magma Fields", "Chasing Ground", "Blurred Heat", "Windswept Caverns", "Naga",
+        "Mana Surge", "Partial Eclipse", "Darkness Gate", "Gate of Swollen Eyes", "Blindfold Gate",
+        "Searing Dawn", "Dark Dream Gate", "Pool of Dreams", "Blackness Gate", "Shimmering Gate",
+        "Empty Gate", "Slippery Gate", "Warm Gate", "Yellow Gate", "Fiery Sunset", "Stars and Planets",
+        "Fire Swamp Gate", "Rous Gate", "Eye of the Storm", "Tidal Surge", "Prism Lake", "Muggy Night",
+        "Low Point Ridge", "Blue Flame", "Windy Beach", "Open Field", "Field of Flames", "Field of Dread",
+        "Resupply", "River Valley", "High Ground", "Mirror Gate", "Prism Gate", "Trap Door",
+        "Cheering Section", "Anger Rooms", "Tri-Color Power", "Tri-Color Boost", "Fury's Gate",
+        "Building Blocks", "Altair", "Tri-Color Fist", "Tri-Color Boot", "Hate Gate", "Mixing Bowl",
+        "Swirling Desert", "Green Drain", "Red Drain", "Blue Drain", "Anger's Gate", "Crelos",
+        "Flux Chamber", "Haunted Castle", "Dragonoid Nexus", "Metal Powered Suit",
+        "Fire Reflection", "Poison Ground", "Strikeflier's Trick", "Dark Reflection",
+        "Lumagrowl's Trick", "Transfer Air", "Bridge of Light", "Hazard Field", "Moll Field",
+        "Techtonics", "Forth and Back", "Trap Void", "Fire Switch", "Flee", "Light Side",
+        "Dark Side", "Titanium Field", "Water Switch", "Fire Lion", "Water Side", "Land Switch",
+        "Bright Switch", "Wind Switch", "Wind Side", "Mountain Side", "Lure of Fire", "Drain Color"
+      ],
+      silver: Object.keys(window.silverPortalCardData),
+      gold: Object.keys(window.goldPortalCardData)
+    };
+
+    const bronzePortalCardData = window.bronzePortalCardData;
+    const portalCardData = {
+      bronze: bronzePortalCardData,
+      silver: window.silverPortalCardData,
+      gold: window.goldPortalCardData
+    };
+    const portalCardSummaries = portalCardData;
+    const portalCardPowerOverrides = Object.fromEntries(Object.entries(portalCardData).map(([color, entries]) => [
+      color,
+      Object.fromEntries(Object.entries(entries).map(([name, data]) => [name, data.power]))
+    ]));
+    const portalAttributes = [
+      { key: "pyrus", label: "Pyrus" },
+      { key: "aquos", label: "Aquos" },
+      { key: "subterra", label: "Subterra" },
+      { key: "haos", label: "Haos" },
+      { key: "darkus", label: "Darkus" },
+      { key: "ventus", label: "Ventus" }
+    ];
+
+    const list = document.querySelector("#bakugan-list");
+    const search = document.querySelector("#search");
+    const count = document.querySelector("#count");
+    const browse = document.querySelector("#bakugan-browse");
+    const browseLabel = document.querySelector("#bakugan-browse-label");
+    const teamCount = document.querySelector("#team-count");
+    const teamSlots = document.querySelector("#team-slots");
+    const teamStatus = document.querySelector("#team-status");
+    const continueToTraps = document.querySelector("#continue-to-traps");
+    const trapList = document.querySelector("#trap-list");
+    const trapCount = document.querySelector("#trap-count");
+    const trapStatus = document.querySelector("#trap-status");
+    const continueToPortals = document.querySelector("#continue-to-portals");
+    const continueToAbilities = document.querySelector("#continue-to-abilities");
+    const continueToReview = document.querySelector("#continue-to-review");
+    const downloadTeamButton = document.querySelector("#download-team");
+    const downloadTeamJsonButton = document.querySelector("#download-team-json");
+    const downloadStatus = document.querySelector("#download-status");
+    const backToBakugan = document.querySelector("#back-to-bakugan");
+    const backToTraps = document.querySelector("#back-to-traps");
+    const backToPortals = document.querySelector("#back-to-portals");
+    const backToAbilities = document.querySelector("#back-to-abilities");
+    const bakuganImageDialog = document.querySelector("#bakugan-image-dialog");
+    const bakuganImageDialogPicture = document.querySelector("#bakugan-image-dialog-picture");
+    const bakuganImageCaption = document.querySelector("#bakugan-image-caption");
+    const portalCardDetails = document.querySelector("#portal-card-details");
+    const portalCardEffectEn = document.querySelector("#portal-card-effect-en");
+    const portalCardEffectEs = document.querySelector("#portal-card-effect-es");
+    const portalCardEffectSourceLabel = document.querySelector("#portal-card-effect-source-label");
+    const portalCardSourceLink = document.querySelector("#portal-card-source-link");
+    const portalAttributeValues = document.querySelector("#portal-attribute-values");
+    const team = [];
+    const selectedAttributes = new Map();
+    let selectedTrap = null;
+    const portalSelections = { bronze: "", silver: "", gold: "" };
+    const portalBrowsePages = { bronze: 0, silver: 0, gold: 0 };
+    const portalPageSize = 4;
+    const abilitySelections = { red: [], green: [], blue: [] };
+    const abilityBrowsePages = { red: 0, green: 0, blue: 0 };
+    const abilityColors = ["red", "green", "blue"];
+    const bakuganAttributes = ["Pyrus", "Aquos", "Subterra", "Ventus", "Darkus", "Haos"];
+    const toyImageRequests = new Map();
+    const bakuganSpriteSheetRequests = new Map();
+    let bakuganSpriteMapRequest;
+    let bakuganTrapSpriteSheetRequest;
+    const bakuganTrapImageRequests = new Map();
+    const portalCardImageRequests = new Map();
+    const portalCardMetadataRequests = new Map();
+    const abilityCardMetadataRequests = new Map();
+    const abilityEffectTranslations = new Map();
+    const textTranslations = new Map();
+    let currentEquipmentReview = null;
+    const portalCardWikiAliases = {
+      "Chasing Ground": ["Charging Ground"],
+      "Garpus Crypt": ["Carpus Crypt"]
+    };
+    let toyImageRequestSequence = 0;
+
+    function normalizeImageWords(value) {
+      return value.toLocaleLowerCase("en")
+        .replace(/sub\s+terra/g, "subterra")
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+    }
+
+    function loadBakuganSpriteMap() {
+      if (!bakuganSpriteMapRequest) {
+        bakuganSpriteMapRequest = fetch("./bakugan_sprite_map.json?v=sheet4-preyas-1")
+          .then(response => {
+            if (!response.ok) throw new Error(`No se pudo cargar el mapa de sprites (${response.status}).`);
+            return response.json();
+          });
+      }
+      return bakuganSpriteMapRequest;
+    }
+
+    function loadBakuganSpriteSheet(sheetNumber) {
+      if (!bakuganSpriteSheetRequests.has(sheetNumber)) {
+        const request = new Promise((resolve, reject) => {
+          const image = new Image();
+          image.addEventListener("load", () => resolve(image), { once: true });
+          image.addEventListener("error", () => reject(new Error(`No se pudo cargar spritesheet_${sheetNumber}-transparente.png.`)), { once: true });
+          image.src = `./spritesheet_${sheetNumber}-transparente.png`;
+        });
+        bakuganSpriteSheetRequests.set(sheetNumber, request);
+      }
+      return bakuganSpriteSheetRequests.get(sheetNumber);
+    }
+
+    function bakuganSpriteKey(name) {
+      const key = normalizeImageWords(name).join("_");
+      return key === "preyas_ii_angelo_diablo" ? "preyas_doble" : key;
+    }
+
+    function findToyImage(name, attribute = "") {
+      const spriteAttribute = normalizeImageWords(attribute || "Pyrus").join("");
+      const cacheKey = `${spriteAttribute}:${name}`;
+      if (toyImageRequests.has(cacheKey)) return toyImageRequests.get(cacheKey);
+      const request = (async () => {
+        const spriteMap = await loadBakuganSpriteMap();
+        const sprite = spriteMap.bakugan[bakuganSpriteKey(name)]?.[spriteAttribute];
+        if (!sprite) throw new Error(`No existe sprite para ${name} (${spriteAttribute}).`);
+        const image = await loadBakuganSpriteSheet(sprite.sheet);
+        const sheetGrid = spriteMap.sheets?.[sprite.sheet] || spriteMap;
+        const column = (sprite.cell - 1) % sheetGrid.columns;
+        const row = Math.floor((sprite.cell - 1) / sheetGrid.columns);
+        const sourceX = column * image.naturalWidth / sheetGrid.columns;
+        const sourceY = row * image.naturalHeight / sheetGrid.rows;
+        const sourceWidth = image.naturalWidth / sheetGrid.columns;
+        const sourceHeight = image.naturalHeight / sheetGrid.rows;
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.ceil(sourceWidth);
+        canvas.height = Math.ceil(sourceHeight);
+        const context = canvas.getContext("2d");
+        if (!context) throw new Error("No se pudo preparar el recorte del spritesheet.");
+        context.drawImage(image, sourceX, sourceY, sourceWidth, sourceHeight, 0, 0, canvas.width, canvas.height);
+        return { title: `${name} ${spriteAttribute}`, url: canvas.toDataURL("image/png") };
+      })();
+
+      toyImageRequests.set(cacheKey, request);
+      return request;
+    }
+
+    function loadBakuganTrapSpriteSheet() {
+      if (!bakuganTrapSpriteSheetRequest) {
+        bakuganTrapSpriteSheetRequest = new Promise((resolve, reject) => {
+          const image = new Image();
+          image.addEventListener("load", () => resolve(image), { once: true });
+          image.addEventListener("error", () => reject(new Error("No se pudo cargar spritesheet_trampas_bakugan_tier1.png.")), { once: true });
+          image.src = "./spritesheet_trampas_bakugan_tier1.png?v=trap-tier1-1";
+        });
+      }
+      return bakuganTrapSpriteSheetRequest;
+    }
+
+    function findBakuganTrapImage(trap) {
+      const cacheKey = `${trap.name}:${trap.attribute}`;
+      if (bakuganTrapImageRequests.has(cacheKey)) return bakuganTrapImageRequests.get(cacheKey);
+      const request = (async () => {
+        const image = await loadBakuganTrapSpriteSheet();
+        const columns = 3;
+        const rows = 2;
+        const cellWidth = image.naturalWidth / columns;
+        const cellHeight = image.naturalHeight / rows;
+        const column = (trap.cell - 1) % columns;
+        const row = Math.floor((trap.cell - 1) / columns);
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.ceil(cellWidth);
+        canvas.height = Math.ceil(cellHeight);
+        const context = canvas.getContext("2d");
+        if (!context) throw new Error("No se pudo preparar el recorte del spritesheet de Trampas Bakugan.");
+        context.drawImage(
+          image,
+          column * cellWidth,
+          row * cellHeight,
+          cellWidth,
+          cellHeight,
+          0,
+          0,
+          canvas.width,
+          canvas.height
+        );
+        return {
+          title: `${trap.name} ${trap.attribute}`,
+          url: canvas.toDataURL("image/png")
+        };
+      })();
+      bakuganTrapImageRequests.set(cacheKey, request);
+      request.catch(() => bakuganTrapImageRequests.delete(cacheKey));
+      return request;
+    }
+
+    function findPortalCardImage(card, color) {
+      const cacheKey = `${color}:${card.toLocaleLowerCase("en")}`;
+      if (portalCardImageRequests.has(cacheKey)) return portalCardImageRequests.get(cacheKey);
+
+      const request = window.findBakuganPortalCardImage(card, color);
+
+      portalCardImageRequests.set(cacheKey, request);
+      return request;
+    }
+
+    function findPortalCardMetadata(card, imageFile = "") {
+      const normalizeFileTitle = title => title.replace(/^File:/i, "")
+        .replace(/_/g, " ")
+        .replace(/\.[^.]+$/, "")
+        .trim()
+        .toLocaleLowerCase("en");
+      const expectedImageFile = normalizeFileTitle(imageFile);
+      const cacheKey = `${card.toLocaleLowerCase("en")}:${expectedImageFile}`;
+      if (portalCardMetadataRequests.has(cacheKey)) return portalCardMetadataRequests.get(cacheKey);
+
+      const request = (async () => {
+        let firstCardPage = null;
+        const pagesWithoutImage = [];
+        const searchNames = [card, ...(portalCardWikiAliases[card] || [])];
+        for (const searchName of searchNames) {
+          const endpoint = new URL("https://bakugan.fandom.com/api.php");
+          endpoint.search = new URLSearchParams({
+            action: "query",
+            list: "search",
+            srsearch: searchName,
+            srnamespace: "0",
+            srlimit: "20",
+            format: "json",
+            origin: "*"
+          });
+          const response = await fetch(endpoint);
+          if (!response.ok) throw new Error(`Bakugan Wiki respondió ${response.status}`);
+          const data = await response.json();
+          if (data.error) throw new Error(data.error.info || "No se pudo buscar la carta en Bakugan Wiki.");
+          const candidates = [...(data.query?.search || [])].sort((first, second) => {
+            const baseTitle = title => normalizeImageWords(title.split(" (")[0]).join(" ");
+            const expected = normalizeImageWords(searchName).join(" ");
+            return Number(baseTitle(second.title) === expected) - Number(baseTitle(first.title) === expected);
+          });
+          for (const page of candidates) {
+            const parseEndpoint = new URL("https://bakugan.fandom.com/api.php");
+            parseEndpoint.search = new URLSearchParams({
+              action: "parse",
+              page: page.title,
+              prop: "wikitext",
+              format: "json",
+              origin: "*"
+            });
+            const response = await fetch(parseEndpoint);
+            if (!response.ok) throw new Error(`Bakugan Wiki respondió ${response.status}`);
+            const parsed = await response.json();
+            if (parsed.error) throw new Error(parsed.error.info || "No se pudieron leer los datos de la carta.");
+            const wikitext = parsed.parse?.wikitext?.["*"] || "";
+            const template = wikitext.match(/\{\{\s*(?:CGC|SGC|GGC)\b([\s\S]*?)\}\}/i);
+            if (!template) continue;
+            const fields = {};
+            const fieldPattern = /\|\s*([^=\r\n|]+?)\s*=\s*([\s\S]*?)(?=\|\s*[^=\r\n|]+?\s*=|\s*$)/g;
+            let fieldMatch;
+            while ((fieldMatch = fieldPattern.exec(template[1])) !== null) {
+              fields[fieldMatch[1].trim().toLowerCase()] = fieldMatch[2].trim();
+            }
+            const readPower = field => {
+              const value = Number.parseInt(fields[field] || "", 10);
+              return Number.isFinite(value) ? value : null;
+            };
+            const imageMatch = fields.image?.match(/\[\[(?:File|Image):([^|\]]+)/i);
+            const pageMetadata = {
+              title: page.title,
+              hasEffect: Boolean(fields.effect?.trim()),
+              effect: fields.effect || "",
+              values: {
+                pyrus: readPower("power_p"),
+                aquos: readPower("power_a"),
+                subterra: readPower("power_s"),
+                haos: readPower("power_h"),
+                darkus: readPower("power_d"),
+                ventus: readPower("power_v")
+              },
+              imageFile: imageMatch?.[1]?.trim() || "",
+              sourceUrl: `https://bakugan.fandom.com/wiki/${encodeURIComponent(page.title.replace(/ /g, "_"))}`
+            };
+            if (!firstCardPage) firstCardPage = pageMetadata;
+            const baseTitle = page.title.split(" (")[0];
+            if (!pageMetadata.imageFile
+              && normalizeImageWords(baseTitle).join(" ") === normalizeImageWords(searchName).join(" ")) {
+              pagesWithoutImage.push(pageMetadata);
+            }
+            const pageImageFile = normalizeFileTitle(pageMetadata.imageFile);
+            if (!expectedImageFile || pageImageFile === expectedImageFile) return pageMetadata;
+          }
+          if (!expectedImageFile && firstCardPage) return firstCardPage;
+        }
+        if (expectedImageFile && pagesWithoutImage.length === 1) return pagesWithoutImage[0];
+        return expectedImageFile ? null : firstCardPage;
+      })();
+
+      portalCardMetadataRequests.set(cacheKey, request);
+      return request;
+    }
+
+    function findPortalCardWikiImage(fileTitle) {
+      if (!fileTitle) return Promise.resolve(null);
+      const endpoint = new URL("https://bakugan.fandom.com/api.php");
+      endpoint.search = new URLSearchParams({
+        action: "query",
+        titles: `File:${fileTitle}`,
+        prop: "imageinfo",
+        iiprop: "url",
+        format: "json",
+        origin: "*"
+      });
+      return fetch(endpoint)
+        .then(response => {
+          if (!response.ok) throw new Error(`Bakugan Wiki respondió ${response.status}`);
+          return response.json();
+        })
+        .then(data => Object.values(data.query?.pages || {})[0]?.imageinfo?.[0]?.url || null);
+    }
+
+    function findAbilityCardMetadata(card, color) {
+      const cardTemplate = { red: "RAC", green: "GAC", blue: "BAC" }[color];
+      const cacheKey = `${color}:${normalizeImageWords(card).join(" ")}`;
+      if (abilityCardMetadataRequests.has(cacheKey)) return abilityCardMetadataRequests.get(cacheKey);
+
+      const request = (async () => {
+        const searchNames = [...new Set([card, card.replace(/[’‘]/g, "'")])];
+        for (const searchName of searchNames) {
+          const endpoint = new URL("https://bakugan.fandom.com/api.php");
+          endpoint.search = new URLSearchParams({
+            action: "query",
+            list: "search",
+            srsearch: searchName,
+            srnamespace: "0",
+            srlimit: "20",
+            format: "json",
+            origin: "*"
+          });
+          const response = await fetch(endpoint);
+          if (!response.ok) throw new Error(`Bakugan Wiki respondió ${response.status}`);
+          const data = await response.json();
+          if (data.error) throw new Error(data.error.info || "No se pudo buscar la carta de Habilidad.");
+
+          const expectedTitle = normalizeImageWords(searchName).join(" ");
+          const candidates = [...(data.query?.search || [])]
+            .filter(page => normalizeImageWords(page.title.split(" (")[0]).join(" ") === expectedTitle);
+          for (const page of candidates) {
+            const parseEndpoint = new URL("https://bakugan.fandom.com/api.php");
+            parseEndpoint.search = new URLSearchParams({
+              action: "parse",
+              page: page.title,
+              prop: "wikitext",
+              format: "json",
+              origin: "*"
+            });
+            const parseResponse = await fetch(parseEndpoint);
+            if (!parseResponse.ok) throw new Error(`Bakugan Wiki respondió ${parseResponse.status}`);
+            const parsed = await parseResponse.json();
+            if (parsed.error) throw new Error(parsed.error.info || "No se pudieron leer los datos de la carta.");
+
+            const wikitext = parsed.parse?.wikitext?.["*"] || "";
+            const template = wikitext.match(new RegExp(`\\{\\{\\s*${cardTemplate}\\b([\\s\\S]*?)\\}\\}`, "i"));
+            if (!template) continue;
+
+            const fields = {};
+            const fieldPattern = /\|\s*([^=\r\n|]+?)\s*=\s*([\s\S]*?)(?=\|\s*[^=\r\n|]+?\s*=|\s*$)/g;
+            let fieldMatch;
+            while ((fieldMatch = fieldPattern.exec(template[1])) !== null) {
+              fields[fieldMatch[1].trim().toLowerCase()] = fieldMatch[2].trim();
+            }
+            const imageMatch = fields.image?.match(/\[\[(?:File|Image):([^|\]]+)/i);
+            return {
+              title: page.title,
+              effect: fields.effect || "",
+              imageFile: imageMatch?.[1]?.trim() || "",
+              sourceUrl: `https://bakugan.fandom.com/wiki/${encodeURIComponent(page.title.replace(/ /g, "_"))}`
+            };
+          }
+        }
+        return null;
+      })();
+
+      abilityCardMetadataRequests.set(cacheKey, request);
+      request.catch(() => {
+        if (abilityCardMetadataRequests.get(cacheKey) === request) abilityCardMetadataRequests.delete(cacheKey);
+      });
+      return request;
+    }
+
+    function cleanAbilityCardEffect(effect) {
+      const protectedTerms = [];
+      const translatableLinks = new Set([
+        "ability card", "ability cards", "attribute", "bakugan", "blue ability cards",
+        "gate card", "green ability cards", "g-power", "red ability cards"
+      ]);
+      const translationText = effect
+        .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, target, label) => {
+          const term = label || target.split("#")[0];
+          if (translatableLinks.has(term.toLocaleLowerCase("en"))) return term;
+          const token = `ZXQBAKUGAN${protectedTerms.length}QXZ`;
+          protectedTerms.push({ token, term });
+          return token;
+        })
+        .replace(/<ref\b[^>]*>[\s\S]*?<\/ref>/gi, "")
+        .replace(/<br\s*\/?>/gi, " ")
+        .replace(/<[^>]+>/g, "")
+        .replace(/\{\{[^{}]*\}\}/g, "")
+        .replace(/'{2,5}/g, "")
+        .replace(/&nbsp;/gi, " ")
+        .replace(/&amp;/gi, "&")
+        .replace(/&quot;/gi, "\"")
+        .replace(/&#39;/gi, "'")
+        .replace(/\s+/g, " ")
+        .trim();
+      let text = translationText;
+      protectedTerms.forEach(({ token, term }) => {
+        text = text.replace(token, term);
+      });
+      return { text, translationText, protectedTerms };
+    }
+
+    function translateAbilityEffectToSpanish(effect, protectedTerms) {
+      const cacheKey = `${effect}:${protectedTerms.map(item => item.term).join("|")}`;
+      if (abilityEffectTranslations.has(cacheKey)) return abilityEffectTranslations.get(cacheKey);
+
+      const request = (async () => {
+        const endpoint = new URL("https://translate.googleapis.com/translate_a/single");
+        endpoint.search = new URLSearchParams({
+          client: "gtx",
+          sl: "en",
+          tl: "es",
+          dt: "t",
+          q: effect
+        });
+        const response = await fetch(endpoint);
+        if (!response.ok) throw new Error(`El servicio de traducción respondió ${response.status}`);
+        const data = await response.json();
+        const translation = Array.isArray(data[0])
+          ? data[0].map(segment => segment[0] || "").join("").trim()
+          : "";
+        if (!translation) throw new Error("El servicio de traducción no devolvió texto.");
+        return protectedTerms.reduce((result, { token, term }) => (
+          result.replace(new RegExp(token, "gi"), term)
+        ), translation);
+      })();
+
+      abilityEffectTranslations.set(cacheKey, request);
+      request.catch(() => {
+        if (abilityEffectTranslations.get(cacheKey) === request) abilityEffectTranslations.delete(cacheKey);
+      });
+      return request;
+    }
+
+    function translateText(effect, targetLanguage, sourceLanguage = "auto") {
+      const cacheKey = `${sourceLanguage}:${targetLanguage}:${effect}`;
+      if (textTranslations.has(cacheKey)) return textTranslations.get(cacheKey);
+
+      const request = (async () => {
+        const endpoint = new URL("https://translate.googleapis.com/translate_a/single");
+        endpoint.search = new URLSearchParams({
+          client: "gtx",
+          sl: sourceLanguage,
+          tl: targetLanguage,
+          dt: "t",
+          q: effect
+        });
+        const response = await fetch(endpoint);
+        if (!response.ok) throw new Error(`El servicio de traducción respondió ${response.status}`);
+        const data = await response.json();
+        const translation = Array.isArray(data[0])
+          ? data[0].map(segment => segment[0] || "").join("").trim()
+          : "";
+        if (!translation) throw new Error("El servicio de traducción no devolvió texto.");
+        return translation;
+      })();
+
+      textTranslations.set(cacheKey, request);
+      request.catch(() => {
+        if (textTranslations.get(cacheKey) === request) textTranslations.delete(cacheKey);
+      });
+      return request;
+    }
+
+    function findAbilityCardImage(card, color) {
+      if (color === "red" || color === "green" || color === "blue") return window.findBakuganAbilityCardImage(card, color);
+      return findAbilityCardMetadata(card, color).then(async metadata => {
+        if (metadata?.imageFile) {
+          const url = await findPortalCardWikiImage(metadata.imageFile);
+          if (url) return { title: `File:${metadata.imageFile}`, url };
+        }
+        return findPortalCardImage(card, color);
+      });
+    }
+
+    function loadPortalCardImage(image) {
+      if (image.dataset.imageStatus !== "waiting") return;
+      image.dataset.imageStatus = "loading";
+      const card = image.dataset.cardName;
+      const placeholder = image.nextElementSibling;
+      const previewButton = image.closest(".portal-selection-image");
+      placeholder.textContent = "Buscando imagen...";
+
+      const imageRequest = image.dataset.cardType === "ability"
+        ? findAbilityCardImage(card, image.dataset.cardColor || "")
+        : findPortalCardImage(card, image.dataset.cardColor || "");
+      imageRequest
+        .then(result => {
+          if (!image.isConnected) return;
+          if (!result) {
+            image.dataset.imageStatus = "not-found";
+            placeholder.textContent = "Imagen no disponible";
+            return;
+          }
+
+          image.dataset.wikiFileTitle = result.title.replace(/^File:/i, "");
+          image.addEventListener("load", () => {
+            image.dataset.imageStatus = "loaded";
+            if (image.dataset.cardType === "ability") image.hidden = false;
+            placeholder.hidden = true;
+            if (previewButton) previewButton.disabled = false;
+          }, { once: true });
+          image.addEventListener("error", () => {
+            image.dataset.imageStatus = "error";
+            placeholder.textContent = "Error al cargar";
+          }, { once: true });
+          image.src = result.url;
+        })
+        .catch(error => {
+          if (!image.isConnected) return;
+          image.dataset.imageStatus = "error";
+          console.error(`No se pudo buscar la imagen de la carta ${card}.`, error);
+          placeholder.textContent = "Error al buscar";
+        });
+    }
+
+    function loadToyImage(image, attribute = "", force = false) {
+      if (!force && image.dataset.imageStatus !== "waiting") return;
+      const requestId = String(++toyImageRequestSequence);
+      image.dataset.imageRequestId = requestId;
+      image.dataset.imageStatus = "loading";
+      const name = image.dataset.bakuganName;
+      const spriteAttribute = attribute || "Pyrus";
+      const placeholder = image.nextElementSibling;
+      const previewButton = image.closest(".team-slot-image");
+      image.hidden = true;
+      image.removeAttribute("src");
+      if (previewButton) previewButton.disabled = true;
+      placeholder.hidden = false;
+      placeholder.textContent = `Cargando ${spriteAttribute}...`;
+      image.alt = `Imagen ${spriteAttribute} de ${name}`;
+
+      findToyImage(name, spriteAttribute)
+        .then(result => {
+          if (image.dataset.imageRequestId !== requestId) return;
+          if (!result) {
+            image.dataset.imageStatus = "not-found";
+            placeholder.textContent = `Sin sprite ${spriteAttribute}`;
+            placeholder.title = `No hay sprite de ${name} con atributo ${spriteAttribute}.`;
+            return;
+          }
+
+          image.addEventListener("load", () => {
+            if (image.dataset.imageRequestId !== requestId) return;
+            image.dataset.imageStatus = "loaded";
+            image.hidden = false;
+            placeholder.hidden = true;
+            if (previewButton) previewButton.disabled = false;
+          }, { once: true });
+          image.addEventListener("error", () => {
+            if (image.dataset.imageRequestId !== requestId) return;
+            image.dataset.imageStatus = "error";
+            placeholder.textContent = "Error al cargar";
+            placeholder.title = `No se pudo cargar el sprite de ${name} (${spriteAttribute}).`;
+          }, { once: true });
+          image.src = result.url;
+        })
+        .catch(error => {
+          if (image.dataset.imageRequestId !== requestId) return;
+          image.dataset.imageStatus = "error";
+          console.error(`No se pudo cargar el sprite de ${name} (${spriteAttribute}).`, error);
+          placeholder.textContent = `Error ${spriteAttribute}`;
+          placeholder.title = `No se pudo cargar el sprite de ${name} (${spriteAttribute}).`;
+        });
+    }
+
+    function createToyImage(name) {
+      const media = document.createElement("span");
+      media.className = "toy-image";
+      const image = document.createElement("img");
+      image.alt = `Juguete de ${name}`;
+      image.hidden = true;
+      image.dataset.bakuganName = name;
+      image.dataset.imageStatus = "waiting";
+      const placeholder = document.createElement("span");
+      placeholder.className = "toy-image-placeholder";
+      placeholder.textContent = "Foto";
+      media.append(image, placeholder);
+      return { media, image };
+    }
+
+    function openImage(image) {
+      if (image.dataset.imageStatus !== "loaded") return;
+      const cardColor = image.dataset.cardColor;
+      const isPortalCard = image.dataset.cardType === "portal";
+      const isAbilityCard = image.dataset.cardType === "ability";
+      const cardName = image.dataset.cardName || image.alt;
+      bakuganImageDialog.classList.toggle("portal-image-dialog", isPortalCard || isAbilityCard);
+      bakuganImageDialogPicture.src = image.currentSrc || image.src;
+      bakuganImageDialogPicture.alt = image.alt;
+      bakuganImageCaption.textContent = cardName;
+      portalCardDetails.hidden = !isPortalCard && !isAbilityCard;
+      portalAttributeValues.hidden = isAbilityCard;
+      if (isPortalCard) renderPortalCardDetails(cardColor, cardName, image.dataset.wikiFileTitle || "");
+      if (isAbilityCard) renderAbilityCardDialogDetails(cardColor, cardName);
+      bakuganImageDialog.showModal();
+    }
+
+    function renderPortalAttributeValues(values = {}) {
+      portalAttributeValues.replaceChildren();
+      portalAttributes.forEach(attribute => {
+        const item = document.createElement("span");
+        item.className = "portal-attribute-value";
+        const circle = document.createElement("span");
+        circle.className = `portal-attribute-circle ${attribute.key}`;
+        const value = values[attribute.key];
+        circle.textContent = value == null ? "—" : String(value);
+        if (/^\d{4}$/.test(circle.textContent)) circle.classList.add("four-digit-power");
+        circle.title = value == null
+          ? `${attribute.label}: valor no disponible`
+          : `${attribute.label}: ${value} puntos`;
+        circle.setAttribute("aria-label", circle.title);
+        const label = document.createElement("span");
+        label.textContent = attribute.label;
+        item.append(circle, label);
+        portalAttributeValues.append(item);
+      });
+    }
+
+    function renderPortalCardDetails(color, cardName, imageFile) {
+      const localPortalData = portalCardData[color]?.[cardName];
+      const summary = localPortalData || portalCardSummaries[color]?.[cardName];
+      const savedValues = localPortalData?.power || portalCardPowerOverrides[color]?.[cardName];
+      const cardKey = `${color}:${cardName}`;
+      portalCardDetails.dataset.cardKey = cardKey;
+      if (summary?.effectEs) {
+        portalCardEffectEn.textContent = "Translating...";
+        translateText(summary.effectEs, "en", "es")
+          .then(translation => {
+            if (bakuganImageDialog.open && portalCardDetails.dataset.cardKey === cardKey) {
+              portalCardEffectEn.textContent = translation;
+            }
+          })
+          .catch(() => {
+            if (bakuganImageDialog.open && portalCardDetails.dataset.cardKey === cardKey) {
+              portalCardEffectEn.textContent = "English effect unavailable.";
+            }
+          });
+      } else {
+        portalCardEffectEn.textContent = summary?.effectEn
+          || (localPortalData ? "No se incluyó traducción al inglés en el documento." : "Effect summary unavailable.");
+      }
+      portalCardEffectEs.textContent = summary?.effectEs || "Resumen del efecto no disponible.";
+      portalCardEffectSourceLabel.textContent = localPortalData
+        ? `Fuente: documento de cartas ${color === "silver" ? "plata" : color === "gold" ? "oro" : "bronce"}.`
+        : "Texto resumido, revisar efecto original en:";
+      portalCardSourceLink.hidden = Boolean(localPortalData);
+      if (!localPortalData) {
+        portalCardSourceLink.textContent = "Bakugan Wiki";
+        portalCardSourceLink.href = `https://bakugan.fandom.com/wiki/Special:Search?query=${encodeURIComponent(cardName + " Gate Card")}`;
+      }
+      portalAttributeValues.hidden = false;
+      renderPortalAttributeValues(savedValues);
+
+      if (localPortalData) return;
+      findPortalCardMetadata(cardName, imageFile)
+        .then(cardMetadata => {
+          if (!bakuganImageDialog.open || portalCardDetails.dataset.cardKey !== cardKey) return;
+          if (!cardMetadata) return;
+          portalCardSourceLink.href = cardMetadata.sourceUrl;
+          renderPortalAttributeValues(savedValues || cardMetadata.values);
+          if (!cardMetadata.hasEffect) {
+            portalCardEffectEn.textContent = "Card description without an effect.";
+            portalCardEffectEs.textContent = "Descripción de la carta sin efecto.";
+          }
+        })
+        .catch(error => {
+          console.error(`No se pudieron cargar los datos de la carta ${cardName}.`, error);
+        });
+    }
+
+    function renderAbilityCardDialogDetails(color, cardName) {
+      const cardKey = `ability:${color}:${cardName}`;
+      const localEffectEs = color === "red"
+        ? window.getBakuganRedAbilityCardEffect(cardName)
+        : color === "green"
+          ? window.getBakuganGreenAbilityCardEffect(cardName)
+          : color === "blue"
+            ? window.getBakuganBlueAbilityCardEffect(cardName)
+            : null;
+      portalCardDetails.dataset.cardKey = cardKey;
+      portalCardEffectEn.textContent = localEffectEs ? "Translating..." : "Loading effect...";
+      portalCardEffectEs.textContent = localEffectEs || "Cargando efecto...";
+      if (localEffectEs) {
+        translateText(localEffectEs, "en", "es")
+          .then(translation => {
+            if (bakuganImageDialog.open && portalCardDetails.dataset.cardKey === cardKey) {
+              portalCardEffectEn.textContent = translation;
+            }
+          })
+          .catch(() => {
+            if (bakuganImageDialog.open && portalCardDetails.dataset.cardKey === cardKey) {
+              portalCardEffectEn.textContent = "English effect unavailable.";
+            }
+          });
+      }
+      const cardColorLabel = { red: "rojas", green: "verdes", blue: "azules" }[color];
+      portalCardEffectSourceLabel.textContent = localEffectEs
+        ? `Español: documento de cartas ${cardColorLabel}. Inglés traducido del español:`
+        : "Fuente del efecto:";
+      portalCardSourceLink.hidden = false;
+      portalCardSourceLink.href = `https://bakugan.fandom.com/wiki/Special:Search?query=${encodeURIComponent(cardName + " Ability Card")}`;
+      portalAttributeValues.replaceChildren();
+
+      const isCurrentCard = () => bakuganImageDialog.open && portalCardDetails.dataset.cardKey === cardKey;
+      findAbilityCardMetadata(cardName, color)
+        .then(metadata => {
+          if (!isCurrentCard()) return;
+          if (!metadata) {
+            if (localEffectEs) return;
+            portalCardEffectEn.textContent = localEffectEs
+              ? "English effect unavailable."
+              : "Card effect unavailable.";
+            if (!localEffectEs) portalCardEffectEs.textContent = "Efecto de la carta no disponible.";
+            return;
+          }
+
+          portalCardSourceLink.href = metadata.sourceUrl;
+          const effect = cleanAbilityCardEffect(metadata.effect);
+          if (!effect.text) {
+            if (localEffectEs) return;
+            portalCardEffectEn.textContent = localEffectEs
+              ? "English effect unavailable."
+              : "This card has no effect.";
+            if (!localEffectEs) portalCardEffectEs.textContent = "Esta carta no tiene efecto.";
+            return;
+          }
+
+          if (localEffectEs) return;
+          portalCardEffectEn.textContent = effect.text;
+          portalCardEffectEs.textContent = "Traduciendo...";
+          translateAbilityEffectToSpanish(effect.translationText, effect.protectedTerms)
+            .then(translation => {
+              if (isCurrentCard()) portalCardEffectEs.textContent = translation;
+            })
+            .catch(error => {
+              if (!isCurrentCard()) return;
+              console.error(`No se pudo traducir el efecto de la carta ${cardName}.`, error);
+              portalCardEffectEs.textContent = "Traducción no disponible.";
+            });
+        })
+        .catch(error => {
+          if (!isCurrentCard()) return;
+          console.error(`No se pudo cargar el efecto de la carta ${cardName}.`, error);
+          if (localEffectEs) return;
+          portalCardEffectEn.textContent = localEffectEs
+            ? "English effect unavailable."
+            : "Card effect unavailable.";
+          if (!localEffectEs) portalCardEffectEs.textContent = "Efecto de la carta no disponible.";
+        });
+    }
+
+    const toyImageObserver = typeof IntersectionObserver === "undefined"
+      ? null
+      : new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          toyImageObserver.unobserve(entry.target);
+          loadToyImage(entry.target.querySelector("img"));
+        });
+      }, { rootMargin: "120px" });
+    const portalCardImageObserver = typeof IntersectionObserver === "undefined"
+      ? null
+      : new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          portalCardImageObserver.unobserve(entry.target);
+          loadPortalCardImage(entry.target);
+        });
+      }, { rootMargin: "120px" });
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(screen => {
+        screen.hidden = screen.id !== id;
+      });
+      if (history.state?.screen !== id) {
+        history.pushState({ screen: id }, "", `#${id}`);
+      }
+      window.scrollTo(0, 0);
+    }
+
+    window.addEventListener("popstate", event => {
+      const id = event.state?.screen || "start-screen";
+      document.querySelectorAll(".screen").forEach(screen => {
+        screen.hidden = screen.id !== id;
+      });
+      window.scrollTo(0, 0);
+    });
+
+    if (!history.state?.screen) history.replaceState({ screen: "start-screen" }, "", "#start-screen");
+
+    function renderList(filter = "") {
+      const query = filter.trim().toLocaleLowerCase("es");
+      const results = bakugan.map((name, index) => ({ name, index }))
+        .filter(item => item.name.toLocaleLowerCase("es").includes(query));
+      count.textContent = `${results.length} Bakugan`;
+      browseLabel.textContent = query
+        ? `Resultados de búsqueda (${results.length})`
+        : `Explorar todos los Bakugan (${bakugan.length})`;
+      list.replaceChildren();
+
+      if (!results.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "No se encontraron Bakugan con ese nombre.";
+        list.append(empty);
+        return;
+      }
+
+      results.forEach(({ name, index }, resultIndex) => {
+        const button = document.createElement("button");
+        button.className = "bakugan";
+        button.type = "button";
+        button.setAttribute("aria-pressed", String(team.includes(name)));
+
+        const { media, image } = createToyImage(name);
+
+        const number = document.createElement("span");
+        number.className = "number";
+        number.textContent = String(index + 1).padStart(2, "0");
+        const label = document.createElement("span");
+        label.className = "name";
+        label.textContent = name;
+        button.append(media, number, label);
+        button.addEventListener("click", () => selectBakugan(name));
+        list.append(button);
+        if (toyImageObserver) {
+          toyImageObserver.observe(media);
+        } else if (resultIndex < 9) {
+          loadToyImage(image);
+        }
+      });
+    }
+
+    function updateTeamSelection() {
+      teamCount.textContent = `${team.length}/3 seleccionados`;
+      const missingBakugan = 3 - team.length;
+      const missingAttributes = team.filter(name => !selectedAttributes.has(name));
+      const requirements = [];
+
+      if (missingBakugan > 0) {
+        requirements.push(`elige ${missingBakugan} Bakugan${team.length ? " más" : ""}`);
+      }
+      if (missingAttributes.length > 0) {
+        requirements.push(`selecciona el atributo de ${missingAttributes.join(" y ")}`);
+      }
+
+      const teamComplete = missingBakugan === 0 && missingAttributes.length === 0;
+      continueToTraps.disabled = !teamComplete;
+      teamStatus.textContent = teamComplete
+        ? "Equipo completo. Ya puedes elegir una Trampa Bakugan."
+        : `Para continuar, ${requirements.join(" y ")}.`;
+    }
+
+    function updateTrapSelection() {
+      trapCount.textContent = selectedTrap ? "1/1 seleccionada" : "0/1 seleccionada";
+      continueToPortals.disabled = !selectedTrap;
+      trapStatus.textContent = selectedTrap
+        ? `${selectedTrap.name} (${selectedTrap.attribute}) seleccionada. Ya puedes continuar con cartas Portal.`
+        : "Elige una Trampa Bakugan para continuar.";
+      trapList.querySelectorAll(".trap-option").forEach(option => {
+        option.setAttribute("aria-pressed", String(
+          option.dataset.attribute === selectedTrap?.attribute
+        ));
+      });
+    }
+
+    function renderTrapOptions() {
+      trapList.replaceChildren();
+      bakuganTraps.forEach((trap, index) => {
+        const button = document.createElement("button");
+        button.className = "bakugan trap-option";
+        button.type = "button";
+        button.dataset.attribute = trap.attribute;
+        button.setAttribute("aria-label", `${trap.name}, atributo ${trap.attribute}`);
+        button.setAttribute("aria-pressed", String(
+          trap.attribute === selectedTrap?.attribute
+        ));
+
+        const media = document.createElement("span");
+        media.className = "toy-image";
+        const image = document.createElement("img");
+        image.alt = `${trap.name} de atributo ${trap.attribute}`;
+        image.hidden = true;
+        const placeholder = document.createElement("span");
+        placeholder.className = "toy-image-placeholder";
+        placeholder.textContent = "Cargando...";
+        media.append(image, placeholder);
+
+        const number = document.createElement("span");
+        number.className = "number";
+        number.textContent = String(index + 1).padStart(2, "0");
+        const name = document.createElement("span");
+        name.className = "name";
+        name.textContent = `${trap.name} · ${trap.attribute}`;
+        button.append(media, number, name);
+        button.addEventListener("click", () => {
+          selectedTrap = trap;
+          updateTrapSelection();
+        });
+        trapList.append(button);
+
+        findBakuganTrapImage(trap)
+          .then(result => {
+            if (!image.isConnected) return;
+            image.addEventListener("load", () => {
+              if (!image.isConnected) return;
+              image.hidden = false;
+              placeholder.hidden = true;
+            }, { once: true });
+            image.addEventListener("error", () => {
+              placeholder.textContent = "Error al cargar";
+            }, { once: true });
+            image.src = result.url;
+          })
+          .catch(error => {
+            if (!image.isConnected) return;
+            console.error(`No se pudo cargar la imagen de ${trap.name} (${trap.attribute}).`, error);
+            placeholder.textContent = "Error al cargar";
+          });
+      });
+      updateTrapSelection();
+    }
+
+    function renderTeamSlots() {
+      teamSlots.replaceChildren();
+
+      for (let index = 0; index < 3; index += 1) {
+        const selectedName = team[index];
+        const slot = document.createElement("div");
+        slot.className = "team-slot";
+        slot.setAttribute("role", "listitem");
+
+        const number = document.createElement("span");
+        number.className = "team-slot-number";
+        number.textContent = String(index + 1).padStart(2, "0");
+
+        const name = document.createElement("span");
+        name.className = selectedName ? "team-slot-name" : "team-slot-name team-slot-empty";
+        name.textContent = selectedName || "Elige un Bakugan de la lista";
+        slot.append(number, name);
+
+        if (selectedName) {
+          const { media, image } = createToyImage(selectedName);
+          const previewButton = document.createElement("button");
+          previewButton.className = "team-slot-image";
+          previewButton.type = "button";
+          previewButton.disabled = true;
+          previewButton.setAttribute("aria-label", `Ver imagen ampliada de ${selectedName}`);
+          previewButton.append(media);
+          previewButton.addEventListener("click", () => openImage(image));
+          slot.append(previewButton);
+          const attribute = document.createElement("select");
+          attribute.className = "team-slot-attribute";
+          attribute.setAttribute("aria-label", `Selecciona el atributo para ${selectedName}`);
+          const prompt = document.createElement("option");
+          prompt.value = "";
+          prompt.textContent = "Selecciona el atributo";
+          attribute.append(prompt);
+          bakuganAttributes.forEach(value => {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = value;
+            attribute.append(option);
+          });
+          attribute.value = selectedAttributes.get(selectedName) || "";
+          attribute.addEventListener("change", () => {
+            const selectedAttribute = attribute.value;
+            if (selectedAttribute) selectedAttributes.set(selectedName, selectedAttribute);
+            else selectedAttributes.delete(selectedName);
+            updateTeamSelection();
+            loadToyImage(image, selectedAttribute, true);
+          });
+          slot.append(attribute);
+          loadToyImage(image, selectedAttributes.get(selectedName) || "");
+
+          const remove = document.createElement("button");
+          remove.className = "team-remove";
+          remove.type = "button";
+          remove.textContent = "Quitar";
+          remove.setAttribute("aria-label", `Quitar ${selectedName} del equipo`);
+          remove.addEventListener("click", () => selectBakugan(selectedName));
+          slot.append(remove);
+        }
+
+        teamSlots.append(slot);
+      }
+    }
+
+    function selectBakugan(name) {
+      const selectedIndex = team.indexOf(name);
+      if (selectedIndex !== -1) {
+        team.splice(selectedIndex, 1);
+        selectedAttributes.delete(name);
+      } else if (team.length === 3) {
+        teamStatus.textContent = "Ya elegiste 3 Bakugan. Quita uno antes de agregar otro.";
+        return;
+      } else {
+        team.push(name);
+      }
+
+      updateTeamSelection();
+      renderTeamSlots();
+      renderList(search.value);
+    }
+
+    function updatePortalCardSelection(color) {
+      const selectedCard = document.querySelector(`#${color}-card`).value;
+      document.querySelectorAll(`#${color}-card-list .portal-card-option`).forEach(option => {
+        option.setAttribute("aria-pressed", String(option.dataset.cardName === selectedCard));
+      });
+    }
+
+    function renderPortalSelectionPreview(color) {
+      const label = { bronze: "Bronce", silver: "Plata", gold: "Oro" }[color];
+      const preview = document.querySelector(`#${color}-selected-preview`);
+      const selectedCard = portalSelections[color];
+      preview.replaceChildren();
+
+      if (!selectedCard) {
+        const empty = document.createElement("span");
+        empty.className = "portal-selection-empty";
+        empty.textContent = "Elige una carta para ver su imagen.";
+        preview.append(empty);
+        return;
+      }
+
+      const figure = document.createElement("figure");
+      const media = document.createElement("span");
+      media.className = "portal-card-image";
+      const image = document.createElement("img");
+      image.alt = `Carta Portal ${label} seleccionada: ${selectedCard}`;
+      image.dataset.cardName = selectedCard;
+      image.dataset.cardColor = color;
+      image.dataset.cardType = "portal";
+      image.dataset.imageStatus = "waiting";
+      const placeholder = document.createElement("span");
+      placeholder.className = "portal-card-image-placeholder";
+      placeholder.textContent = "Buscando imagen...";
+      media.append(image, placeholder);
+      const previewButton = document.createElement("button");
+      previewButton.className = "portal-selection-image";
+      previewButton.type = "button";
+      previewButton.disabled = true;
+      previewButton.setAttribute("aria-label", `Ver imagen ampliada de la carta ${selectedCard}`);
+      previewButton.append(media);
+      previewButton.addEventListener("click", () => openImage(image));
+
+      const caption = document.createElement("figcaption");
+      caption.append(`Seleccionada: ${selectedCard}`);
+      const remove = document.createElement("button");
+      remove.className = "portal-card-remove";
+      remove.type = "button";
+      remove.textContent = "Quitar";
+      remove.setAttribute("aria-label", `Quitar carta de ${label}: ${selectedCard}`);
+      remove.addEventListener("click", () => {
+        const select = document.querySelector(`#${color}-card`);
+        select.value = "";
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+      caption.append(remove);
+      figure.append(previewButton, caption);
+      preview.append(figure);
+      loadPortalCardImage(image);
+    }
+
+    function renderPortalCardOptions(color, filter = "") {
+      const label = { bronze: "Bronce", silver: "Plata", gold: "Oro" }[color];
+      const query = filter.trim().toLocaleLowerCase("es");
+      const browser = document.querySelector(`#${color}-browser`);
+      const summary = document.querySelector(`#${color}-browser-label`);
+      const container = document.querySelector(`#${color}-card-list`);
+      const pagination = document.querySelector(`#${color}-pagination`);
+      const previousPage = document.querySelector(`#${color}-previous-page`);
+      const nextPage = document.querySelector(`#${color}-next-page`);
+      const pageLabel = document.querySelector(`#${color}-page-label`);
+      const select = document.querySelector(`#${color}-card`);
+      const results = cards[color].map(card => ({ card }))
+        .filter(item => item.card.toLocaleLowerCase("es").includes(query));
+      const pageCount = Math.max(1, Math.ceil(results.length / portalPageSize));
+      const pageIndex = Math.min(portalBrowsePages[color], pageCount - 1);
+      portalBrowsePages[color] = pageIndex;
+      const visibleResults = query
+        ? results
+        : results.slice(pageIndex * portalPageSize, (pageIndex + 1) * portalPageSize);
+
+      summary.textContent = query
+        ? `Resultados de búsqueda (${results.length})`
+        : `Explorar todas las cartas Portal de ${label} (${cards[color].length})`;
+      pagination.hidden = Boolean(query) || results.length <= portalPageSize;
+      pageLabel.textContent = `Página ${pageIndex + 1} de ${pageCount}`;
+      previousPage.disabled = pageIndex === 0;
+      nextPage.disabled = pageIndex >= pageCount - 1;
+      container.replaceChildren();
+
+      if (!results.length) {
+        const empty = document.createElement("p");
+        empty.className = "portal-card-empty";
+        empty.textContent = `No se encontraron cartas de ${label}.`;
+        container.append(empty);
+        return;
+      }
+
+      visibleResults.forEach(({ card }, resultIndex) => {
+        const option = document.createElement("button");
+        option.className = "portal-card-option";
+        option.type = "button";
+        option.dataset.cardName = card;
+        option.setAttribute("aria-label", `Seleccionar carta ${label}: ${card}`);
+        option.setAttribute("aria-pressed", String(select.value === card));
+
+        const media = document.createElement("span");
+        media.className = "portal-card-image";
+        const image = document.createElement("img");
+        image.alt = `Carta Portal ${label}: ${card}`;
+        image.loading = "lazy";
+        image.decoding = "async";
+        image.dataset.cardName = card;
+        image.dataset.cardColor = color;
+        image.dataset.cardType = "portal";
+        image.dataset.imageStatus = "waiting";
+        const placeholder = document.createElement("span");
+        placeholder.className = "portal-card-image-placeholder";
+        placeholder.textContent = "Imagen";
+        media.append(image, placeholder);
+
+        const name = document.createElement("span");
+        name.textContent = card;
+        option.append(media, name);
+        option.addEventListener("click", () => {
+          select.value = card;
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+        container.append(option);
+
+        if (portalCardImageObserver) {
+          portalCardImageObserver.observe(image);
+        } else if (browser.open && resultIndex < 12) {
+          loadPortalCardImage(image);
+        }
+      });
+    }
+
+    function renderPortalOptions() {
+      [
+        ["bronze", "Elige una carta de bronce"],
+        ["silver", "Elige una carta de plata"],
+        ["gold", "Elige una carta de oro"]
+      ].forEach(([color, prompt]) => {
+        const select = document.querySelector(`#${color}-card`);
+        select.replaceChildren();
+
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = prompt;
+        select.append(placeholder);
+
+        cards[color].forEach(card => {
+          const option = document.createElement("option");
+          option.value = card;
+          option.textContent = card;
+          select.append(option);
+        });
+
+        select.addEventListener("change", () => {
+          portalSelections[color] = select.value;
+          continueToAbilities.disabled = Object.values(portalSelections).some(value => !value);
+          updatePortalCardSelection(color);
+          renderPortalSelectionPreview(color);
+        });
+
+        const searchInput = document.querySelector(`#${color}-search`);
+        const browser = document.querySelector(`#${color}-browser`);
+        const container = document.querySelector(`#${color}-card-list`);
+        document.querySelector(`#${color}-previous-page`).addEventListener("click", () => {
+          portalBrowsePages[color] = Math.max(0, portalBrowsePages[color] - 1);
+          renderPortalCardOptions(color, searchInput.value);
+          container.scrollTop = 0;
+        });
+        document.querySelector(`#${color}-next-page`).addEventListener("click", () => {
+          portalBrowsePages[color] += 1;
+          renderPortalCardOptions(color, searchInput.value);
+          container.scrollTop = 0;
+        });
+        searchInput.addEventListener("input", () => {
+          portalBrowsePages[color] = 0;
+          browser.open = Boolean(searchInput.value.trim());
+          renderPortalCardOptions(color, searchInput.value);
+        });
+        browser.addEventListener("toggle", () => {
+          if (!browser.open || portalCardImageObserver) return;
+          container.querySelectorAll('img[data-image-status="waiting"]')
+            .forEach((image, index) => {
+              if (index < 12) loadPortalCardImage(image);
+            });
+        });
+        renderPortalSelectionPreview(color);
+        renderPortalCardOptions(color);
+      });
+    }
+
+    function updateAbilityGroup(color) {
+      const selected = new Set(abilitySelections[color]);
+      document.querySelector(`#${color}-count`).textContent = `${selected.size}/2`;
+      document.querySelectorAll(`#${color}-card-list .ability-card-option`).forEach(option => {
+        const checked = selected.has(Number(option.dataset.cardIndex));
+        option.setAttribute("aria-pressed", String(checked));
+        option.disabled = selected.size === 2 && !checked;
+      });
+      continueToReview.disabled = !abilityColors.every(group => abilitySelections[group].length === 2);
+    }
+
+    function renderAbilitySelectionPreview(color) {
+      const labels = { red: "roja", green: "verde", blue: "azul (gris)" };
+      const preview = document.querySelector(`#${color}-selected-preview`);
+      const selected = abilitySelections[color];
+      preview.replaceChildren();
+      preview.classList.toggle("is-empty", selected.length === 0);
+
+      if (!selected.length) {
+        const empty = document.createElement("span");
+        empty.className = "ability-selection-empty";
+        empty.textContent = "Las imágenes de las cartas que elijas aparecerán aquí.";
+        preview.append(empty);
+        return;
+      }
+
+      selected.forEach(index => {
+        const card = cards[color][index];
+        const figure = document.createElement("figure");
+        figure.className = "ability-selected-card";
+        const media = document.createElement("span");
+        media.className = "portal-card-image";
+        const image = document.createElement("img");
+        image.alt = card;
+        image.hidden = true;
+        image.dataset.cardName = card;
+        image.dataset.cardColor = color;
+        image.dataset.cardType = "ability";
+        image.dataset.imageStatus = "waiting";
+        const placeholder = document.createElement("span");
+        placeholder.className = "portal-card-image-placeholder";
+        placeholder.textContent = "Buscando imagen...";
+        media.append(image, placeholder);
+
+        const previewButton = document.createElement("button");
+        previewButton.className = "portal-selection-image";
+        previewButton.type = "button";
+        previewButton.disabled = true;
+        previewButton.setAttribute("aria-label", `Ver imagen ampliada de ${card}`);
+        previewButton.append(media);
+        previewButton.addEventListener("click", () => openImage(image));
+
+        const caption = document.createElement("figcaption");
+        caption.append(card);
+        const remove = document.createElement("button");
+        remove.className = "portal-card-remove";
+        remove.type = "button";
+        remove.textContent = "Quitar";
+        remove.setAttribute("aria-label", `Quitar carta de Habilidad ${labels[color]}: ${card}`);
+        remove.addEventListener("click", () => {
+          const selected = abilitySelections[color];
+          selected.splice(selected.indexOf(index), 1);
+          renderAbilitySelectionPreview(color);
+          renderAbilityCardOptions(color, document.querySelector(`#${color}-search`).value);
+          updateAbilityGroup(color);
+        });
+        caption.append(remove);
+        figure.append(previewButton, caption);
+        preview.append(figure);
+        loadPortalCardImage(image);
+      });
+
+      if (selected.length === 1) {
+        const empty = document.createElement("span");
+        empty.className = "ability-selection-empty";
+        empty.textContent = `Puedes elegir una segunda carta ${labels[color]}.`;
+        preview.append(empty);
+      }
+    }
+
+    function renderAbilityCardOptions(color, filter = "") {
+      const labels = { red: "rojas", green: "verdes", blue: "azules (grises)" };
+      const query = filter.trim().toLocaleLowerCase("es");
+      const browser = document.querySelector(`#${color}-browser`);
+      const summary = document.querySelector(`#${color}-browser-label`);
+      const container = document.querySelector(`#${color}-card-list`);
+      const pagination = document.querySelector(`#${color}-pagination`);
+      const previousPage = document.querySelector(`#${color}-previous-page`);
+      const nextPage = document.querySelector(`#${color}-next-page`);
+      const pageLabel = document.querySelector(`#${color}-page-label`);
+      const selected = new Set(abilitySelections[color]);
+      const results = cards[color].map((card, index) => ({ card, index }))
+        .filter(item => item.card.toLocaleLowerCase("es").includes(query));
+      const pageCount = Math.max(1, Math.ceil(results.length / portalPageSize));
+      const pageIndex = Math.min(abilityBrowsePages[color], pageCount - 1);
+      abilityBrowsePages[color] = pageIndex;
+      const visibleResults = query
+        ? results
+        : results.slice(pageIndex * portalPageSize, (pageIndex + 1) * portalPageSize);
+
+      summary.textContent = query
+        ? `Resultados de búsqueda (${results.length})`
+        : `Explorar todas las cartas ${labels[color]} (${cards[color].length})`;
+      pagination.hidden = Boolean(query) || results.length <= portalPageSize;
+      pageLabel.textContent = `Página ${pageIndex + 1} de ${pageCount}`;
+      previousPage.disabled = pageIndex === 0;
+      nextPage.disabled = pageIndex >= pageCount - 1;
+      container.replaceChildren();
+
+      if (!results.length) {
+        const empty = document.createElement("p");
+        empty.className = "portal-card-empty";
+        empty.textContent = `No se encontraron cartas ${labels[color]}.`;
+        container.append(empty);
+        return;
+      }
+
+      visibleResults.forEach(({ card, index }) => {
+        const option = document.createElement("button");
+        option.className = "ability-card-option";
+        option.type = "button";
+        option.dataset.cardIndex = String(index);
+        option.setAttribute("aria-pressed", String(selected.has(index)));
+        option.textContent = card;
+        option.addEventListener("click", () => {
+          const selections = abilitySelections[color];
+          const selectedIndex = selections.indexOf(index);
+          if (selectedIndex !== -1) {
+            selections.splice(selectedIndex, 1);
+          } else if (selections.length < 2) {
+            selections.push(index);
+          } else {
+            return;
+          }
+          renderAbilitySelectionPreview(color);
+          renderAbilityCardOptions(color, document.querySelector(`#${color}-search`).value);
+          updateAbilityGroup(color);
+        });
+        container.append(option);
+      });
+    }
+
+    function renderAbilityOptions() {
+      abilityColors.forEach(color => {
+        const searchInput = document.querySelector(`#${color}-search`);
+        const browser = document.querySelector(`#${color}-browser`);
+        const container = document.querySelector(`#${color}-card-list`);
+        document.querySelector(`#${color}-previous-page`).addEventListener("click", () => {
+          abilityBrowsePages[color] = Math.max(0, abilityBrowsePages[color] - 1);
+          renderAbilityCardOptions(color, searchInput.value);
+          container.scrollTop = 0;
+        });
+        document.querySelector(`#${color}-next-page`).addEventListener("click", () => {
+          abilityBrowsePages[color] += 1;
+          renderAbilityCardOptions(color, searchInput.value);
+          container.scrollTop = 0;
+        });
+        searchInput.addEventListener("input", () => {
+          abilityBrowsePages[color] = 0;
+          browser.open = Boolean(searchInput.value.trim());
+          renderAbilityCardOptions(color, searchInput.value);
+        });
+
+        renderAbilitySelectionPreview(color);
+        renderAbilityCardOptions(color);
+        updateAbilityGroup(color);
+      });
+    }
+
+    function renderReviewList(id, entries) {
+      const listElement = document.querySelector(`#${id}`);
+      listElement.replaceChildren();
+      const imageLoads = entries.map(entry => {
+        const item = document.createElement("li");
+        const media = document.createElement("span");
+        media.className = "review-item-media";
+        const image = document.createElement("img");
+        image.alt = entry.name;
+        image.crossOrigin = "anonymous";
+        image.hidden = true;
+        const placeholder = document.createElement("span");
+        placeholder.className = "review-item-placeholder";
+        placeholder.textContent = "Buscando imagen...";
+        media.append(image, placeholder);
+
+        const copy = document.createElement("span");
+        copy.className = "review-item-copy";
+        const name = document.createElement("strong");
+        name.textContent = entry.name;
+        copy.append(name);
+        if (entry.detail) {
+          const detail = document.createElement("small");
+          detail.textContent = entry.detail;
+          copy.append(detail);
+        }
+        if (entry.effect) {
+          const effect = document.createElement("small");
+          effect.className = "review-item-effect";
+          effect.textContent = entry.effect;
+          copy.append(effect);
+        }
+        item.append(media, copy);
+        listElement.append(item);
+        return entry.loadImage()
+          .then(result => {
+            if (!image.isConnected) return;
+            if (!result?.url) {
+              placeholder.textContent = "Imagen no disponible";
+              return;
+            }
+            return new Promise(resolve => {
+              image.addEventListener("load", () => {
+                if (image.isConnected) {
+                  entry.imageUrl = result.url;
+                  image.hidden = false;
+                  placeholder.hidden = true;
+                }
+                resolve();
+              }, { once: true });
+              image.addEventListener("error", () => {
+                entry.imageUrl = "";
+                placeholder.textContent = "Error al cargar imagen";
+                resolve();
+              }, { once: true });
+              image.src = result.url;
+            });
+          })
+          .catch(error => {
+            if (!image.isConnected) return;
+            console.error(`No se pudo cargar la imagen de ${entry.name} en el equipo elegido.`, error);
+            placeholder.textContent = "Error al buscar imagen";
+          });
+      });
+      return Promise.all(imageLoads);
+    }
+
+    async function renderReview() {
+      const portalLabels = { bronze: "Bronce", silver: "Plata", gold: "Oro" };
+      const abilityLabels = { red: "Rojas", green: "Verdes", blue: "Azules (Grises)" };
+      const review = {
+        bakugan: team.map(name => ({
+          name,
+          detail: `Atributo: ${selectedAttributes.get(name)}`,
+          imageUrl: "",
+          loadImage: () => findToyImage(name, selectedAttributes.get(name) || "")
+        })),
+        trap: {
+          name: selectedTrap.name,
+          detail: `Atributo: ${selectedTrap.attribute}`,
+          imageUrl: "",
+          loadImage: () => findBakuganTrapImage(selectedTrap)
+        },
+        portals: Object.fromEntries(Object.keys(portalLabels).map(color => {
+          const name = portalSelections[color];
+          return [color, {
+            name,
+            detail: `Carta Portal ${portalLabels[color]}`,
+            imageUrl: "",
+            loadImage: () => findPortalCardImage(name, color)
+          }];
+        })),
+        abilities: Object.fromEntries(abilityColors.map(color => [
+          color,
+          abilitySelections[color].map(index => {
+            const name = cards[color][index];
+            return {
+              name,
+              detail: `Carta de Habilidad ${abilityLabels[color]}`,
+              imageUrl: "",
+              loadImage: () => findAbilityCardImage(name, color)
+            };
+          })
+        ]))
+      };
+      currentEquipmentReview = review;
+      downloadTeamButton.disabled = true;
+      downloadTeamJsonButton.disabled = false;
+      downloadStatus.textContent = "Cargando las imágenes del equipo...";
+
+      const imageLoads = [
+        renderReviewList("review-team", review.bakugan),
+        renderReviewList("review-trap", [review.trap]),
+        ...Object.keys(review.portals).map(color =>
+          renderReviewList("review-" + color, [review.portals[color]])
+        ),
+        ...abilityColors.map(color =>
+          renderReviewList("review-" + color, review.abilities[color])
+        )
+      ];
+      await Promise.all(imageLoads);
+      downloadTeamButton.disabled = false;
+      downloadTeamJsonButton.disabled = false;
+      const imageCount = [
+        ...review.bakugan,
+        review.trap,
+        ...Object.values(review.portals),
+        ...abilityColors.flatMap(color => review.abilities[color])
+      ].filter(entry => !entry.imageUrl).length;
+      downloadStatus.textContent = imageCount
+        ? `${imageCount} imagen(es) no están disponibles; el QR guardará igualmente los datos del equipo.`
+        : "El PNG descargado incluirá un código QR local con los datos del equipo.";
+    }
+
+    function encodeEquipmentData(data) {
+      const bytes = new TextEncoder().encode(JSON.stringify(data));
+      let binary = "";
+      bytes.forEach(byte => { binary += String.fromCharCode(byte); });
+      const encoded = btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+      return `BAKUGAN-ACTION:1:${encoded}`;
+    }
+
+    function createEquipmentQrCanvas(payload) {
+      if (typeof qrcode !== "function") {
+        throw new Error("No se pudo cargar el generador local de códigos QR.");
+      }
+      const qr = qrcode(0, "M");
+      qr.addData(payload, "Byte");
+      qr.make();
+      const moduleCount = qr.getModuleCount();
+      const quietZone = 4;
+      const scale = 5;
+      const canvas = document.createElement("canvas");
+      canvas.width = (moduleCount + quietZone * 2) * scale;
+      canvas.height = canvas.width;
+      const context = canvas.getContext("2d");
+      context.fillStyle = "#ffffff";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.fillStyle = "#081423";
+      for (let row = 0; row < moduleCount; row += 1) {
+        for (let column = 0; column < moduleCount; column += 1) {
+          if (qr.isDark(row, column)) {
+            context.fillRect(
+              (column + quietZone) * scale,
+              (row + quietZone) * scale,
+              scale,
+              scale
+            );
+          }
+        }
+      }
+      return canvas;
+    }
+
+    function drawWrappedCanvasText(context, text, x, y, maxWidth, lineHeight, maxLines = 3) {
+      const words = String(text).split(/\s+/);
+      const lines = [];
+      let line = "";
+      words.forEach(word => {
+        const candidate = line ? `${line} ${word}` : word;
+        if (line && context.measureText(candidate).width > maxWidth) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = candidate;
+        }
+      });
+      if (line) lines.push(line);
+      lines.slice(0, maxLines).forEach((value, index) => {
+        const lineText = index === maxLines - 1 && lines.length > maxLines
+          ? `${value.slice(0, Math.max(0, value.length - 1))}…`
+          : value;
+        context.fillText(lineText, x, y + index * lineHeight, maxWidth);
+      });
+    }
+
+    async function downloadEquipmentImage() {
+      if (!currentEquipmentReview) throw new Error("Primero revisa el equipo elegido.");
+
+      const review = currentEquipmentReview;
+      const allEntries = [
+        ...review.bakugan,
+        review.trap,
+        ...Object.values(review.portals),
+        ...abilityColors.flatMap(color => review.abilities[color])
+      ];
+      const bitmaps = new Map();
+      await Promise.all(allEntries.map(async entry => {
+        if (!entry.imageUrl || bitmaps.has(entry.imageUrl)) return;
+        const response = await fetch(entry.imageUrl);
+        if (!response.ok) throw new Error(`No se pudo descargar la imagen de ${entry.name} (${response.status}).`);
+        bitmaps.set(entry.imageUrl, await createImageBitmap(await response.blob()));
+      }));
+      const payload = encodeEquipmentData({
+        format: "bakugan-action-team",
+        version: 1,
+        bakugan: team.map(name => ({ name, attribute: selectedAttributes.get(name) })),
+        bakuganTrap: { name: selectedTrap.name, attribute: selectedTrap.attribute },
+        portalCards: { ...portalSelections },
+        abilityCards: Object.fromEntries(abilityColors.map(color => [
+          color,
+          abilitySelections[color].map(index => cards[color][index])
+        ]))
+      });
+      const qrCanvas = createEquipmentQrCanvas(payload);
+      const canvas = document.createElement("canvas");
+      const width = 1400;
+      const margin = 58;
+      const gap = 18;
+      const columns = 3;
+      const cardWidth = (width - margin * 2 - gap * (columns - 1)) / columns;
+      const teamCardHeight = 190;
+      const portalCardHeight = 200;
+      const abilityCardHeight = 180;
+      const sectionHeight = (entries, cardHeight) =>
+        22 + Math.ceil(entries.length / columns) * (cardHeight + gap) + 10;
+      const sections = [
+        [review.bakugan, teamCardHeight],
+        [[review.trap], teamCardHeight],
+        [Object.values(review.portals), portalCardHeight],
+        [abilityColors.flatMap(color => review.abilities[color]), abilityCardHeight]
+      ];
+      const contentStartY = 52 + 76;
+      const footerY = contentStartY + sections.reduce(
+        (height, [entries, cardHeight]) => height + sectionHeight(entries, cardHeight),
+        0
+      );
+      const qrFooterHeight = Math.max(250, qrCanvas.height + 30);
+      const qrDisplaySize = 360;
+      canvas.width = width;
+      canvas.height = footerY + qrFooterHeight + margin;
+      const context = canvas.getContext("2d");
+      const cardBitmaps = new Map();
+      allEntries.forEach(entry => {
+        cardBitmaps.set(entry, bitmaps.get(entry.imageUrl) || null);
+      });
+      let y = 52;
+
+      const drawSection = (title, entries, cardHeight) => {
+        context.fillStyle = "#f4f7ff";
+        context.font = "700 30px Segoe UI, sans-serif";
+        context.fillText(title, margin, y);
+        y += 22;
+        const rowCount = Math.ceil(entries.length / columns);
+        entries.forEach((entry, index) => {
+          const column = index % columns;
+          const row = Math.floor(index / columns);
+          const x = margin + column * (cardWidth + gap);
+          const cardY = y + row * (cardHeight + gap);
+          context.fillStyle = "#0e192c";
+          context.fillRect(x, cardY, cardWidth, cardHeight);
+          context.strokeStyle = "#24344d";
+          context.lineWidth = 2;
+          context.strokeRect(x, cardY, cardWidth, cardHeight);
+
+          const imageBox = { x: x + 12, y: cardY + 12, width: 130, height: cardHeight - 24 };
+          const bitmap = cardBitmaps.get(entry);
+          if (bitmap) {
+            const scale = Math.min(imageBox.width / bitmap.width, imageBox.height / bitmap.height);
+            const imageWidth = bitmap.width * scale;
+            const imageHeight = bitmap.height * scale;
+            context.drawImage(
+              bitmap,
+              imageBox.x + (imageBox.width - imageWidth) / 2,
+              imageBox.y + (imageBox.height - imageHeight) / 2,
+              imageWidth,
+              imageHeight
+            );
+          } else {
+            context.fillStyle = "#111e32";
+            context.fillRect(imageBox.x, imageBox.y, imageBox.width, imageBox.height);
+            context.fillStyle = "#9caec9";
+            context.font = "14px Segoe UI, sans-serif";
+            context.fillText("Imagen no", imageBox.x + 12, imageBox.y + imageBox.height / 2 - 4);
+            context.fillText("disponible", imageBox.x + 12, imageBox.y + imageBox.height / 2 + 16);
+          }
+
+          const textX = x + 158;
+          const textWidth = cardWidth - 174;
+          context.fillStyle = "#f4f7ff";
+          context.font = "700 21px Segoe UI, sans-serif";
+          drawWrappedCanvasText(context, entry.name, textX, cardY + 42, textWidth, 27, 4);
+          context.fillStyle = "#9caec9";
+          context.font = "15px Segoe UI, sans-serif";
+          drawWrappedCanvasText(context, entry.detail || "", textX, cardY + 112, textWidth, 21, 3);
+        });
+        y += rowCount * (cardHeight + gap) + 10;
+      };
+
+      context.fillStyle = "#081423";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.fillStyle = "#ff6b35";
+      context.font = "800 42px Segoe UI, sans-serif";
+      context.fillText("Bakugan Action!", margin, y);
+      context.fillStyle = "#c5d2e8";
+      context.font = "18px Segoe UI, sans-serif";
+      context.fillText("Equipo elegido · Código BAKUGAN-ACTION v1", margin, y + 32);
+      y += 76;
+      drawSection("Bakugan", review.bakugan, 190);
+      drawSection("Trampa Bakugan", [review.trap], 190);
+      drawSection("Cartas Portal", Object.values(review.portals), 200);
+      drawSection("Cartas de Habilidad", abilityColors.flatMap(color => review.abilities[color]), 180);
+
+      context.fillStyle = "#f4f7ff";
+      context.font = "700 22px Segoe UI, sans-serif";
+      context.fillText("Código QR del equipo", margin, y + 34);
+      context.fillStyle = "#9caec9";
+      context.font = "16px Segoe UI, sans-serif";
+      context.fillText("Escanéalo para recuperar Bakugan, Trampa y cartas seleccionadas.", margin, y + 64);
+      context.fillStyle = "#ffffff";
+      context.fillRect(width - margin - qrDisplaySize - 20, y, qrDisplaySize + 20, qrDisplaySize + 20);
+      context.drawImage(qrCanvas, width - margin - qrDisplaySize - 10, y + 10, qrDisplaySize, qrDisplaySize);
+
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+      if (!blob) throw new Error("El navegador no pudo crear la imagen PNG.");
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "bakugan-equipo.png";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function downloadEquipmentJson() {
+      if (!currentEquipmentReview) throw new Error("Primero revisa el equipo elegido.");
+      const portalColors = ["bronze", "silver", "gold"];
+      const portalCards = Object.fromEntries(await Promise.all(portalColors.map(async color => {
+        const name = portalSelections[color];
+        const localPortalData = portalCardData[color]?.[name];
+        const metadata = localPortalData ? null : await findPortalCardMetadata(name);
+        const power = localPortalData?.power || portalCardPowerOverrides[color]?.[name] || metadata?.values || {};
+        const summary = portalCardSummaries[color]?.[name];
+        const cleaned = !localPortalData && metadata?.effect ? cleanAbilityCardEffect(metadata.effect) : null;
+        const effectEs = localPortalData?.effectEs || summary?.effectEs || (cleaned?.translationText
+          ? await translateAbilityEffectToSpanish(cleaned.translationText, cleaned.protectedTerms)
+          : cleaned?.text || "");
+        const effectEn = effectEs ? await translateText(effectEs, "en", "es") : "";
+        return [color, { name, power, effect: effectEs, effectEs, effectEn }];
+      })));
+      const abilityCards = Object.fromEntries(await Promise.all(abilityColors.map(async color => {
+        const selections = await Promise.all(abilitySelections[color].map(async index => {
+          const name = cards[color][index];
+          if (color === "red" || color === "green" || color === "blue") {
+            const localEffect = color === "red"
+              ? window.getBakuganRedAbilityCardEffect(name)
+              : color === "green"
+                ? window.getBakuganGreenAbilityCardEffect(name)
+                : window.getBakuganBlueAbilityCardEffect(name);
+            if (localEffect) return {
+              name,
+              effectEn: await translateText(localEffect, "en", "es"),
+              effectEs: localEffect
+            };
+          }
+          const metadata = await findAbilityCardMetadata(name, color);
+          const effect = metadata ? cleanAbilityCardEffect(metadata.effect) : { text: "", translationText: "", protectedTerms: [] };
+          const effectEs = effect.translationText
+            ? await translateAbilityEffectToSpanish(effect.translationText, effect.protectedTerms)
+            : "";
+          return {
+            name,
+            effectEn: effectEs ? await translateText(effectEs, "en", "es") : effect.text,
+            effectEs
+          };
+        }));
+        return [color, selections];
+      })));
+      const payload = {
+        format: "bakugan-action-team",
+        version: 1,
+        name: "Equipo Bakugan",
+        bakugan: team.map(name => ({ name, attribute: selectedAttributes.get(name) })),
+        bakuganTrap: { name: selectedTrap.name, attribute: selectedTrap.attribute },
+        portalCards,
+        abilityCards
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "equipo-bakugan.json";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    document.querySelector("#start-button").addEventListener("click", () => {
+      window.location.href = "./lanzamiento_bakugan/bakugan_3d.html";
+    });
+    document.querySelector("#create-team-button").addEventListener("click", () => showScreen("bakugan-screen"));
+    document.querySelector("#english-button").addEventListener("click", () => {
+      window.location.href = "./EN-crear_equipo/index.html";
+    });
+    document.querySelector("#back-to-start").addEventListener("click", () => showScreen("start-screen"));
+    backToBakugan.addEventListener("click", () => showScreen("bakugan-screen"));
+    backToTraps.addEventListener("click", () => showScreen("trap-screen"));
+    backToPortals.addEventListener("click", () => showScreen("portal-screen"));
+    backToAbilities.addEventListener("click", () => showScreen("ability-screen"));
+    document.querySelector("#bakugan-image-dialog-close").addEventListener("click", () => {
+      bakuganImageDialog.close();
+    });
+    bakuganImageDialog.addEventListener("click", event => {
+      if (event.target === bakuganImageDialog) bakuganImageDialog.close();
+    });
+    bakuganImageDialog.addEventListener("close", () => {
+      bakuganImageDialog.classList.remove("portal-image-dialog");
+      portalCardDetails.hidden = true;
+      bakuganImageDialogPicture.removeAttribute("src");
+    });
+    search.addEventListener("input", () => {
+      browse.open = Boolean(search.value.trim());
+      renderList(search.value);
+    });
+    browse.addEventListener("toggle", () => {
+      if (!browse.open || !toyImageObserver) return;
+      list.querySelectorAll(".toy-image").forEach(media => {
+        if (media.querySelector("img").dataset.imageStatus !== "waiting") return;
+        toyImageObserver.unobserve(media);
+        toyImageObserver.observe(media);
+      });
+    });
+    continueToTraps.addEventListener("click", () => {
+      if (team.length !== 3 || team.some(name => !selectedAttributes.has(name))) {
+        updateTeamSelection();
+        return;
+      }
+      showScreen("trap-screen");
+    });
+    continueToPortals.addEventListener("click", () => {
+      if (!selectedTrap) {
+        updateTrapSelection();
+        return;
+      }
+      showScreen("portal-screen");
+    });
+    continueToAbilities.addEventListener("click", () => showScreen("ability-screen"));
+    continueToReview.addEventListener("click", async () => {
+      continueToReview.disabled = true;
+      try {
+        await renderReview();
+        showScreen("review-screen");
+      } catch (error) {
+        console.error("No se pudo preparar la vista del equipo elegido.", error);
+        downloadStatus.textContent = "No se pudo preparar el equipo. Vuelve a intentarlo.";
+      } finally {
+        continueToReview.disabled = !abilityColors.every(color => abilitySelections[color].length === 2);
+      }
+    });
+    downloadTeamButton.addEventListener("click", async () => {
+      downloadTeamButton.disabled = true;
+      downloadStatus.textContent = "Generando la imagen del equipo y su código QR...";
+      try {
+        await downloadEquipmentImage();
+        downloadStatus.textContent = "Imagen descargada: bakugan-equipo.png";
+      } catch (error) {
+        console.error("No se pudo descargar la imagen del equipo.", error);
+        downloadStatus.textContent = `No se pudo descargar: ${error.message}`;
+      } finally {
+        downloadTeamButton.disabled = false;
+      }
+    });
+    downloadTeamJsonButton.addEventListener("click", async () => {
+      downloadTeamJsonButton.disabled = true;
+      downloadStatus.textContent = "Recopilando los efectos escritos y valores de las cartas...";
+      try {
+        await downloadEquipmentJson();
+        downloadStatus.textContent = "Equipo JSON descargado. Puedes cargarlo en la arena 3D.";
+      } catch (error) {
+        console.error("No se pudo descargar el equipo JSON.", error);
+        downloadStatus.textContent = `No se pudo descargar: ${error.message}`;
+      } finally {
+        downloadTeamJsonButton.disabled = false;
+      }
+    });
+
+    renderTeamSlots();
+    updateTeamSelection();
+    renderList();
+    renderTrapOptions();
+    renderPortalOptions();
+    renderAbilityOptions();
+  </script>
+</body>
+</html>

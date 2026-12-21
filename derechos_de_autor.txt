@@ -1,0 +1,166 @@
+DERECHOS DE AUTOR Y AVISO LEGAL
+
+Todos los derechos reservados.
+
+ÚLTIMA ACTUALIZACIÓN: 20 de diciembre de 2026
+
+1. PROPIEDAD INTELECTUAL DE BAKUGAN
+
+Bakugan, sus nombres comerciales, marcas, personajes, diseños, logotipos, ilustraciones, símbolos, imágenes, conceptos asociados y demás elementos identificables son propiedad o están protegidos por sus respectivos titulares legales y licenciantes. Este proyecto es una obra independiente de carácter no oficial y no debe interpretarse como una obra producida, autorizada, patrocinada, respaldada, distribuida ni afiliada a los titulares oficiales de la franquicia, salvo que se aporte una autorización expresa y verificable por escrito.
+
+Las referencias a Bakugan que puedan aparecer en este proyecto se realizan con fines identificativos, descriptivos, técnicos o de compatibilidad, según corresponda. El uso de nombres o marcas de terceros no implica apropiación del titular, afirmación de propiedad sobre esos elementos ni concesión de licencia para utilizarlos fuera de los límites permitidos por la ley o por el titular correspondiente.
+
+No se concede ninguna licencia implícita sobre marcas, personajes, imágenes, diseños o obras protegidas pertenecientes a terceros. Los usuarios no deben asumir que la disponibilidad de un recurso dentro de este proyecto constituye una autorización para copiarlo, modificarlo, venderlo, redistribuirlo o incorporarlo a otro producto.
+
+Este proyecto no busca atribuirse los derechos de los titulares de Bakugan ni los derechos asociados a sus obras, personajes o marcas. En la medida permitida por la legislación aplicable, el titular o responsable del proyecto podrá retirar o deshabilitar contenido cuestionado, corregir atribuciones, sustituir recursos o limitar el acceso cuando se reciba una solicitud válida de un titular, un licenciante o una autoridad competente.
+
+Cualquier titular que considere que un elemento incluido excede los permisos aplicables puede presentar una solicitud fundada con identificación del recurso, ubicación dentro del proyecto y base jurídica o titularidad alegada, para permitir su revisión. La remoción voluntaria o temporal de contenido no constituye reconocimiento de infracción ni renuncia a defensas legales que puedan existir.
+
+En jurisdicciones que admitan usos nominativos, descriptivos, transformativos o limitaciones de responsabilidad civil por función, crítica, comentario, investigación, prueba o compatibilidad, dichas posibilidades pueden aplicarse únicamente dentro de los límites estrictos de la ley. La apariencia de una marca dentro de este proyecto no autoriza su uso por parte de terceros ni garantiza la procedencia de una excepción legal específica.
+
+Queda expresamente prohibido utilizar elementos protegidos de Bakugan para crear una falsa asociación con sus titulares, inducir a error sobre la procedencia del proyecto, su origen oficial o su patrocinio, o presentar la obra como aprobada por quien no haya otorgado esa aprobación.
+
+En caso de duda sobre la titularidad de un recurso, su licencia o su uso permitido, debe suspenderse su distribución hasta obtener autorización o confirmación jurídica. La carga, el desarrollo, la modificación o la conservación técnica de una copia no equivalen por sí solos a autorización comercial o pública.
+
+2. TITULARIDAD Y CONTROL DEL PROYECTO
+
+El presente proyecto, su estructura, organización, interfaz, integraciones, selección y disposición de archivos, documentación y otros elementos originales desarrollados específicamente para este sistema forman parte de "Kyron-San | Projeccts", salvo que un archivo indique expresamente otro titular o una licencia distinta.
+
+Los archivos internos de este proyecto —incluyendo, de forma enunciativa y no limitativa, archivos HTML, JavaScript (JS), CSS, JSON, TXT, documentos de Office, PDF, imágenes, spritesheets, mapas de sprites y otros recursos— pueden contener contenido propio, contenido de terceros o una combinación de ambos. La presencia de un archivo dentro de este proyecto no significa que pueda copiarse, modificarse, redistribuirse o apropiarse libremente.
+
+3. AVISO SOBRE EDITAR, ALTERAR, EXTRAER O HACER PROPIO ESTE CODIGO
+
+No se concede permiso para modificar, descompilar, extraer, reemplazar, traducir, adaptar, publicar, vender, sublicenciar o hacer pasar como propios los archivos internos de este proyecto sin la autorización correspondiente del titular o sin una licencia válida que lo permita.
+
+Esta restricción comprende, entre otros actos:
+
+- modificar, ocultar, eliminar o falsificar avisos de derechos de autor, créditos, marcas de agua o atribuciones;
+- editar archivos HTML, JavaScript (JS), CSS, JSON o documentos y presentar el resultado como una obra completamente nueva o propia;
+- reutilizar fragmentos internos de código, estructuras, interfaces, algoritmos, diseños o secuencias de programación en otro producto;
+- extraer imágenes, cartas, spritesheets, mapas de sprites, textos, efectos, documentos o bases de datos para integrarlos en otros proyectos;
+- borrar controles de seguridad o atribuciones, eludir licencias, retirar marcas o alterar metadatos;
+- publicar capturas, paquetes, compilaciones, APKs, sitios, repositorios o copias modificadas sin autorización;
+- reclamar titularidad sobre trabajo ajeno aun cuando se hayan realizado cambios menores o se haya combinado con código propio;
+- distribuir versiones alteradas, clonadas o privadas como si fueran obras originales de otra persona o entidad;
+- utilizar los recursos para fines comerciales sin autorización expresa.
+
+Los cambios menores, la reorganización de funciones o el uso de partes aisladas no convierten automáticamente una obra ajena en una obra propia. Tampoco elimina necesariamente la protección de los elementos originales, aunque puedan estar protegidos por separado el código nuevo, la compilación, la selección y disposición de materiales, o las obras derivadas.
+
+4. DATOS, CÓDIGO Y ARCHIVOS DE TERCEROS
+
+Antes de editar o redistribuir cualquier archivo, es necesario identificar su origen y su licencia. Un archivo puede estar protegido por derechos de autor aunque no tenga un símbolo de copyright visible. Asimismo, el hecho de que un recurso sea visible, descargable o encuentre en el equipo no otorga por sí mismo una licencia para utilizarlo.
+
+Las imágenes, marcas, nombres de personajes, textos de cartas y recursos visuales pueden estar sujetos a derechos que pertenecen a terceros. Los documentos HTML/JS/CSS pueden contener también datos, interfaces, nombres comerciales o recursos ajenos. Todo tercero que quiera utilizar este proyecto debe obtener autorización, una licencia compatible o eliminar el contenido protegido antes de distribuirlo.
+
+5. REPERCUSIONES CIVILES Y ECONOMICAS
+
+Una reproducción, distribución, comunicación pública, adaptación o extracción no autorizada puede dar lugar a reclamaciones por infracción de derechos de autor o derechos conexos. Según la jurisdicción, las repercusiones pueden incluir:
+
+- requerimientos formales de cesar la infracción;
+- solicitudes de eliminación, retiro de publicaciones o desactivación de sitios/repositorios;
+- requerimientos de conservación y entrega de pruebas;
+- reclamaciones por daños y perjuicios reales;
+- indemnizaciones legales o tarifas previstas por la legislación aplicable;
+- entrega de beneficios obtenidos mediante la infracción;
+- devolución o destrucción de copias no autorizadas;
+- medidas cautelares, bloqueo temporal o retirada de contenidos;
+- pagos de costas, tasas y honorarios legales conforme a la ley y las decisiones judiciales;
+- responsabilidad solidaria de quien organice, financie, distribuya o administre activamente la infracción;
+- sanciones contractuales si se hubiese firmado una licencia o acuerdo y se hubiese incumplido.
+
+En Estados Unidos, por ejemplo, el régimen federal de copyright aparece principalmente en el Título 17 del Código de los Estados Unidos (17 U.S.C.), con acciones civiles por infracción en 17 U.S.C. §501 y medidas como injunctions y destrucción/entrega de copias bajo 17 U.S.C. §§502-503. Los daños, incluidos daños legales y costes en supuestos establecidos por la ley, pueden estar previstos en 17 U.S.C. §§504-505. La responsabilidad por eludir medidas de protección tecnológica o determinadas obligaciones relacionadas puede estar regulada por 17 U.S.C. §1201. Estas referencias se ofrecen como ejemplos generales y no sustituyen asesoramiento jurídico. Las cifras, umbrales y procedimientos deben verificarse para el hecho concreto y la fecha aplicable.
+
+El Convenio de Berna establece principios internacionales de protección a obras literarias y artísticas en numerosos países, y convenios como el Acuerdo TRIPS coordinan estándares mínimos de propiedad intelectual entre sus miembros. La existencia de estas normas no significa que todas las jurisdicciones tengan las mismas sanciones, plazos, límites o procedimientos.
+
+6. REPERCUSIONES PENALES
+
+En muchos países existen delitos o infracciones administrativas relacionadas con la piratería, reproducción no autorizada a gran escala, falsificación de créditos, acceso ilícito, elusión de medidas técnicas, fraude digital o uso comercial organizado. Las consecuencias pueden incluir:
+
+- denuncias o investigaciones por autoridades competentes;
+- decomiso de equipos, copias o beneficios, cuando la legislación lo permita;
+- multas administrativas;
+- sanciones económicas;
+- responsabilidad penal en supuestos graves;
+- prisión, en jurisdicciones y conductas expresamente tipificadas;
+- antecedentes o prohibiciones administrativas;
+- responsabilidad adicional si se utilizan credenciales ajenas, amenazas, malware, acceso no autorizado o falsificación de identidad.
+
+La responsabilidad penal no debe asumirse en abstracto: exige comprobar el delito o infracción específico, la jurisdicción, el dolo o negligencia exigidos, los umbrales legales y las pruebas. La reproducción privada o la modificación por uso personal no significa automáticamente que sea lícita; también puede existir responsabilidad por la distribución, publicación, extracción o uso comercial.
+
+7. RESPONSABILIDAD DE QUIEN INTENTE "HACER PROPIO" EL PROYECTO
+
+Intentar apropiarse de archivos ajenos puede generar reclamaciones adicionales si se realizan alguna de las siguientes conductas:
+
+- eliminar o falsear nombres de autores o titulares;
+- modificar metadatos para atribuirse crédito;
+- registrar o reclamar derechos sobre elementos ajenos;
+- presentar una obra derivada como completamente original;
+- publicar un repositorio o sitio ocultando el origen real;
+- enviar avisos falsos o retractarse de atribuciones;
+- vender licencias que no posee;
+- engañar a usuarios, plataformas o titulares sobre la procedencia;
+- copiar instrucciones, documentación o interfaz protegida de manera sustancial.
+
+Las plataformas digitales también pueden aplicar sus propias reglas: suspensión de cuentas, retiro de repositorios, eliminación de publicaciones, pérdida de acceso a servicios, revocación de certificados, bloqueo de pagos o prohibiciones de publicación.
+
+8. USOS NO AUTORIZADOS EN INTERNET
+
+La publicación en GitHub, servidores, tiendas de aplicaciones, redes sociales, servicios de alojamiento o mercados no convierte el contenido en público ni libre. Subir el proyecto a Internet puede implicar, según su alcance:
+
+- notificaciones de copyright y solicitudes de retirada;
+- procedimientos conforme a leyes nacionales o mecanismos específicos de plataformas;
+- disputas de marcas;
+- responsabilidad por alojamiento o contribución a la infracción;
+- congelación o cierre del sitio/repositorio;
+- exposición de datos personales o credenciales;
+- reclamaciones por incumplimiento de términos de servicio.
+
+En Estados Unidos existe un procedimiento de notificación y retirada bajo la DMCA —Digital Millennium Copyright Act— (por ejemplo, 17 U.S.C. §512) para ciertos servicios en línea. No todas las jurisdicciones aplican exactamente esa ley ni el mismo procedimiento. Una contranotificación o defensa falsa puede tener consecuencias propias.
+
+9. LEY APLICABLE Y JURISDICCION
+
+Este aviso no determina por sí solo qué tribunal tiene competencia ni qué ley se aplicará. La jurisdicción puede depender del país o estado de los titulares, del lugar donde ocurrió la infracción, del domicilio de las partes, del servidor utilizado, de los contratos vigentes y de las reglas procesales aplicables.
+
+Las leyes reales que puedan resultar relevantes incluyen, según el país:
+
+- legislación nacional de derechos de autor;
+- convenios internacionales aplicables;
+- leyes de marcas;
+- leyes de competencia desleal y actos ilícitos;
+- leyes de protección tecnológica;
+- leyes de secretos comerciales;
+- leyes de protección de datos;
+- leyes penales;
+- condiciones de plataformas y licencias;
+- normas sobre responsabilidad de intermediarios.
+
+En la Unión Europea pueden existir también la Directiva 2001/29/CE sobre la sociedad de la información, la Directiva 2019/790 sobre derechos de autor en el mercado único digital y normas nacionales de implementación. En España, por ejemplo, el Texto Refundido de la Ley de Propiedad Intelectual regula derechos de autor y sanciones civiles/administrativas/penales según el supuesto concreto. En otros países existen equivalentes distintos. Esto no constituye una afirmación exhaustiva ni asesoramiento jurídico específico.
+
+10. USO PERMITIDO
+
+Solo se permite utilizar, copiar o modificar este proyecto dentro de los límites expresamente concedidos por Kyron-San | Projeccts, por una licencia adjunta o por el titular legítimo de cada elemento protegido.
+
+Antes de cualquier publicación o adaptación se recomienda:
+
+- conservar créditos y avisos;
+- identificar el titular de cada recurso;
+- revisar licencias y permisos;
+- eliminar contenido de terceros si no existe autorización;
+- no afirmar titularidad sobre marcas o personajes ajenos;
+- documentar cualquier código nuevo;
+- obtener autorización escrita para usos comerciales;
+- consultar a un profesional legal cuando exista duda.
+
+11. LIMITACION DE RESPONSABILIDAD
+
+Este documento explica riesgos generales y no constituye asesoramiento jurídico profesional. El derecho cambia según el país, la jurisdicción y el caso concreto. No crea una licencia y no autoriza usos que no hayan sido concedidos expresamente.
+
+Kyron-San | Projeccts podrá solicitar el cese de usos no autorizados, ejercer las acciones legales disponibles y reclamar daños o medidas preventivas dentro de los límites de la legislación aplicable. Si se ha cometido una infracción, la mejor medida puede ser detener el uso, preservar evidencia relevante y consultar a un abogado especializado antes de distribuir, vender o modificar más recursos.
+
+12. CONTACTO Y AUTORIZACIONES
+
+Cualquier autorización debe solicitarse por escrito al titular correspondiente y debe indicar expresamente qué archivos, funciones, imágenes o usos quedan permitidos. Una conversación informal, una publicación pública o la ausencia de respuesta no debe interpretarse como una licencia.
+
+Los titulares de marcas o derechos podrán aplicar sus propios términos, incluso si Kyron-San | Projeccts no los haya aplicado o conocido.
+
+FIN DEL AVISO.

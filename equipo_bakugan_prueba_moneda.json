@@ -1,0 +1,21 @@
+{
+  "format": "bakugan-action-team",
+  "version": 1,
+  "name": "Equipo de prueba: Crush Under Foot y moneda",
+  "bakugan": [
+    { "name": "Delta Dragonoid", "attribute": "Pyrus" },
+    { "name": "Gorem", "attribute": "Subterra" },
+    { "name": "Storm Skyress", "attribute": "Ventus" }
+  ],
+  "bakuganTrap": { "name": "Scorpion", "attribute": "Pyrus" },
+  "portalCards": {
+    "bronze": { "name": "Light Side" },
+    "silver": { "name": "Volcanic Island" },
+    "gold": { "name": "Gargonoid" }
+  },
+  "abilityCards": {
+    "red": ["Crush Under Foot", "Evil Power"],
+    "green": ["Pyrus", "Aquos"],
+    "blue": ["G-Power Boost", "G-Power Bump"]
+  }
+}
