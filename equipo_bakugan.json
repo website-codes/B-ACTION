@@ -3,35 +3,46 @@
   "version": 1,
   "name": "Equipo de prueba: Rattleoid",
   "bakugan": [
-    { "name": "Rattleoid", "attribute": "Pyrus" },
-    { "name": "Gorem", "attribute": "Subterra" },
-    { "name": "Skyress", "attribute": "Ventus" }
+    {
+      "name": "Hydranoid",
+      "attribute": "Darkus"
+    },
+    {
+      "name": "Hynoid",
+      "attribute": "Darkus"
+    },
+    {
+      "name": "Rattleoid",
+      "attribute": "Pyrus"
+    }
   ],
-  "bakuganTrap": { "name": "Scorpion", "attribute": "Pyrus" },
+  "bakuganTrap": {
+    "name": "Scorpion",
+    "attribute": "Darkus"
+  },
   "portalCards": {
     "bronze": {
-      "name": "G-Power Exchange",
-      "effectEn": "The Bakugan with the highest printed G-Power cannot use Ability Cards this battle.",
-      "effectEs": "El Bakugan con el G-Power impreso más alto no puede usar Cartas de Habilidad en esta batalla."
+      "name": "Prism Lake"
     },
     "silver": {
-      "name": "Volcanic Island",
-      "power": {
-        "pyrus": 150,
-        "aquos": 150,
-        "subterra": 50,
-        "haos": 100,
-        "darkus": 80,
-        "ventus": 60
-      }
+      "name": "Fire Pit"
     },
     "gold": {
-      "name": "Rattleoid"
+      "name": "High Altitude Gate"
     }
   },
   "abilityCards": {
-    "red": ["Evil Power", "Circle of Fire"],
-    "green": ["Pyrus", "Aquos"],
-    "blue": ["G-Power Boost", "G-Power Bump"]
+    "red": [
+      "Mirage",
+      "Evil Power"
+    ],
+    "green": [
+      "Copy Cat",
+      "Color Swap"
+    ],
+    "blue": [
+      "Air Force",
+      "Horus Bind NOW"
+    ]
   }
 }
