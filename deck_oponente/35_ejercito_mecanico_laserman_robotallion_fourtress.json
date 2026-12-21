@@ -1,0 +1,48 @@
+{
+  "format": "bakugan-action-team",
+  "version": 1,
+  "name": "Ejercito Mecanico Laserman Robotallion Fourtress",
+  "bakugan": [
+    {
+      "name": "Laserman",
+      "attribute": "Haos"
+    },
+    {
+      "name": "Robotallion",
+      "attribute": "Haos"
+    },
+    {
+      "name": "Fourtress",
+      "attribute": "Darkus"
+    }
+  ],
+  "bakuganTrap": {
+    "name": "Scorpion",
+    "attribute": "Haos"
+  },
+  "portalCards": {
+    "bronze": {
+      "name": "Warm Gate"
+    },
+    "silver": {
+      "name": "Baxter Sea"
+    },
+    "gold": {
+      "name": "Bracing Gate"
+    }
+  },
+  "abilityCards": {
+    "red": [
+      "Mirage",
+      "Evil Power"
+    ],
+    "green": [
+      "Copy Cat",
+      "Color Swap"
+    ],
+    "blue": [
+      "Bright Eyes",
+      "Big Brawl"
+    ]
+  }
+}

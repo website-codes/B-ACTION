@@ -1,0 +1,48 @@
+{
+  "format": "bakugan-action-team",
+  "version": 1,
+  "name": "Ataque Relampago Monarus Rattleoid Delta Dragonoid",
+  "bakugan": [
+    {
+      "name": "Monarus",
+      "attribute": "Ventus"
+    },
+    {
+      "name": "Rattleoid",
+      "attribute": "Pyrus"
+    },
+    {
+      "name": "Delta Dragonoid",
+      "attribute": "Pyrus"
+    }
+  ],
+  "bakuganTrap": {
+    "name": "Scorpion",
+    "attribute": "Ventus"
+  },
+  "portalCards": {
+    "bronze": {
+      "name": "Tidal Surge"
+    },
+    "silver": {
+      "name": "Great Hall"
+    },
+    "gold": {
+      "name": "Sunny Day"
+    }
+  },
+  "abilityCards": {
+    "red": [
+      "Mirage",
+      "Evil Power"
+    ],
+    "green": [
+      "Copy Cat",
+      "Color Swap"
+    ],
+    "blue": [
+      "Air Force",
+      "Horus Bind NOW"
+    ]
+  }
+}

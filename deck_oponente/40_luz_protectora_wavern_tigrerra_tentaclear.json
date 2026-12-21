@@ -1,0 +1,48 @@
+{
+  "format": "bakugan-action-team",
+  "version": 1,
+  "name": "Luz Protectora Wavern Tigrerra Tentaclear",
+  "bakugan": [
+    {
+      "name": "Wavern",
+      "attribute": "Haos"
+    },
+    {
+      "name": "Tigrerra",
+      "attribute": "Haos"
+    },
+    {
+      "name": "Tentaclear",
+      "attribute": "Haos"
+    }
+  ],
+  "bakuganTrap": {
+    "name": "Scorpion",
+    "attribute": "Haos"
+  },
+  "portalCards": {
+    "bronze": {
+      "name": "Rous Gate"
+    },
+    "silver": {
+      "name": "Great Hall"
+    },
+    "gold": {
+      "name": "Dark 30 Gate"
+    }
+  },
+  "abilityCards": {
+    "red": [
+      "Cursed Roll",
+      "Evil Power"
+    ],
+    "green": [
+      "Copy Cat",
+      "Color Swap"
+    ],
+    "blue": [
+      "Ambush Power",
+      "Circle of Fire"
+    ]
+  }
+}

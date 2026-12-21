@@ -1,0 +1,48 @@
+{
+  "format": "bakugan-action-team",
+  "version": 1,
+  "name": "Vanguardia Haos Blade Tigrerra Lars Lion Robotallion",
+  "bakugan": [
+    {
+      "name": "Blade Tigrerra",
+      "attribute": "Haos"
+    },
+    {
+      "name": "Lars Lion",
+      "attribute": "Haos"
+    },
+    {
+      "name": "Robotallion",
+      "attribute": "Haos"
+    }
+  ],
+  "bakuganTrap": {
+    "name": "Scorpion",
+    "attribute": "Haos"
+  },
+  "portalCards": {
+    "bronze": {
+      "name": "Darkness Gate"
+    },
+    "silver": {
+      "name": "Triangle Gate"
+    },
+    "gold": {
+      "name": "Stinging Breeze"
+    }
+  },
+  "abilityCards": {
+    "red": [
+      "Stealth Move",
+      "Re-Roll"
+    ],
+    "green": [
+      "Copy Cat",
+      "Color Swap"
+    ],
+    "blue": [
+      "Circle of Fire",
+      "Bright Eyes"
+    ]
+  }
+}

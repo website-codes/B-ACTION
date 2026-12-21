@@ -1,0 +1,48 @@
+{
+  "format": "bakugan-action-team",
+  "version": 1,
+  "name": "Viento Cortante Harpus Falconeer El Condor",
+  "bakugan": [
+    {
+      "name": "Harpus",
+      "attribute": "Ventus"
+    },
+    {
+      "name": "Falconeer",
+      "attribute": "Ventus"
+    },
+    {
+      "name": "El Condor",
+      "attribute": "Ventus"
+    }
+  ],
+  "bakuganTrap": {
+    "name": "Scorpion",
+    "attribute": "Ventus"
+  },
+  "portalCards": {
+    "bronze": {
+      "name": "Partial Eclipse"
+    },
+    "silver": {
+      "name": "Sunrise"
+    },
+    "gold": {
+      "name": "Dust in the Wind"
+    }
+  },
+  "abilityCards": {
+    "red": [
+      "Mirage",
+      "Restock"
+    ],
+    "green": [
+      "Copy Cat",
+      "Color Swap"
+    ],
+    "blue": [
+      "Circle of Fire",
+      "Big Brawl"
+    ]
+  }
+}

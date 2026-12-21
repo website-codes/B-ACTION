@@ -1,0 +1,48 @@
+{
+  "format": "bakugan-action-team",
+  "version": 1,
+  "name": "Marea Salvaje Preyas Angelo Stinglash Gorem",
+  "bakugan": [
+    {
+      "name": "Preyas Angelo",
+      "attribute": "Aquos"
+    },
+    {
+      "name": "Stinglash",
+      "attribute": "Aquos"
+    },
+    {
+      "name": "Gorem",
+      "attribute": "Subterra"
+    }
+  ],
+  "bakuganTrap": {
+    "name": "Scorpion",
+    "attribute": "Aquos"
+  },
+  "portalCards": {
+    "bronze": {
+      "name": "Pool of Dreams"
+    },
+    "silver": {
+      "name": "Flares"
+    },
+    "gold": {
+      "name": "High Gate"
+    }
+  },
+  "abilityCards": {
+    "red": [
+      "Try Again",
+      "Evil Power"
+    ],
+    "green": [
+      "Copy Cat",
+      "Color Swap"
+    ],
+    "blue": [
+      "Bright Eyes",
+      "Big Brawl"
+    ]
+  }
+}

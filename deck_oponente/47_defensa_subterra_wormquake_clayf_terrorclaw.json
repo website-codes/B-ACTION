@@ -1,0 +1,48 @@
+{
+  "format": "bakugan-action-team",
+  "version": 1,
+  "name": "Defensa Subterra Wormquake Clayf Terrorclaw",
+  "bakugan": [
+    {
+      "name": "Wormquake",
+      "attribute": "Subterra"
+    },
+    {
+      "name": "Clayf",
+      "attribute": "Subterra"
+    },
+    {
+      "name": "Terrorclaw",
+      "attribute": "Subterra"
+    }
+  ],
+  "bakuganTrap": {
+    "name": "Scorpion",
+    "attribute": "Subterra"
+  },
+  "portalCards": {
+    "bronze": {
+      "name": "Partial Eclipse"
+    },
+    "silver": {
+      "name": "Whirlpool (Preyas)"
+    },
+    "gold": {
+      "name": "Dust in the Wind"
+    }
+  },
+  "abilityCards": {
+    "red": [
+      "Cursed Roll",
+      "Evil Power"
+    ],
+    "green": [
+      "Copy Cat",
+      "Color Swap"
+    ],
+    "blue": [
+      "Ambush Power",
+      "Circle of Fire"
+    ]
+  }
+}

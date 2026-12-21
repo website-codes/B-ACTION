@@ -1,0 +1,48 @@
+{
+  "format": "bakugan-action-team",
+  "version": 1,
+  "name": "Ultima Embestida Dragonoid Preyas Hydranoid",
+  "bakugan": [
+    {
+      "name": "Dragonoid",
+      "attribute": "Pyrus"
+    },
+    {
+      "name": "Preyas",
+      "attribute": "Aquos"
+    },
+    {
+      "name": "Hydranoid",
+      "attribute": "Darkus"
+    }
+  ],
+  "bakuganTrap": {
+    "name": "Scorpion",
+    "attribute": "Aquos"
+  },
+  "portalCards": {
+    "bronze": {
+      "name": "Blindfold Gate"
+    },
+    "silver": {
+      "name": "Buried Vault"
+    },
+    "gold": {
+      "name": "Mystery Gate"
+    }
+  },
+  "abilityCards": {
+    "red": [
+      "Restock",
+      "Stealth Move"
+    ],
+    "green": [
+      "Copy Cat",
+      "Color Swap"
+    ],
+    "blue": [
+      "Air Force",
+      "Horus Bind NOW"
+    ]
+  }
+}

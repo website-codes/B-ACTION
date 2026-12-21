@@ -1,0 +1,48 @@
+{
+  "format": "bakugan-action-team",
+  "version": 1,
+  "name": "Legion Oscura Dual Hydranoid Fourtress Ravenoid",
+  "bakugan": [
+    {
+      "name": "Dual Hydranoid",
+      "attribute": "Darkus"
+    },
+    {
+      "name": "Fourtress",
+      "attribute": "Darkus"
+    },
+    {
+      "name": "Ravenoid",
+      "attribute": "Darkus"
+    }
+  ],
+  "bakuganTrap": {
+    "name": "Scorpion",
+    "attribute": "Darkus"
+  },
+  "portalCards": {
+    "bronze": {
+      "name": "Blackness Gate"
+    },
+    "silver": {
+      "name": "Buried Vault"
+    },
+    "gold": {
+      "name": "Clay Gate"
+    }
+  },
+  "abilityCards": {
+    "red": [
+      "Evil Power",
+      "Mirage"
+    ],
+    "green": [
+      "Copy Cat",
+      "Color Swap"
+    ],
+    "blue": [
+      "Big Brawl",
+      "Circle of Fire"
+    ]
+  }
+}

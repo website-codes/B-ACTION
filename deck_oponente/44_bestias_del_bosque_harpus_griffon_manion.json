@@ -1,0 +1,48 @@
+{
+  "format": "bakugan-action-team",
+  "version": 1,
+  "name": "Bestias del Bosque Harpus Griffon Manion",
+  "bakugan": [
+    {
+      "name": "Harpus",
+      "attribute": "Ventus"
+    },
+    {
+      "name": "Griffon",
+      "attribute": "Ventus"
+    },
+    {
+      "name": "Manion",
+      "attribute": "Subterra"
+    }
+  ],
+  "bakuganTrap": {
+    "name": "Scorpion",
+    "attribute": "Ventus"
+  },
+  "portalCards": {
+    "bronze": {
+      "name": "Muggy Night"
+    },
+    "silver": {
+      "name": "Whirlpool (Cangrejo herradura)"
+    },
+    "gold": {
+      "name": "Prism Gate"
+    }
+  },
+  "abilityCards": {
+    "red": [
+      "Re-Roll",
+      "Cursed Roll"
+    ],
+    "green": [
+      "Copy Cat",
+      "Color Swap"
+    ],
+    "blue": [
+      "Big Brawl",
+      "Circle of Fire"
+    ]
+  }
+}

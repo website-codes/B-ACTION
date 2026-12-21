@@ -1,0 +1,48 @@
+{
+  "format": "bakugan-action-team",
+  "version": 1,
+  "name": "Poder de la Sombra Alpha Hydranoid Reaper Naga",
+  "bakugan": [
+    {
+      "name": "Alpha Hydranoid",
+      "attribute": "Darkus"
+    },
+    {
+      "name": "Reaper",
+      "attribute": "Darkus"
+    },
+    {
+      "name": "Naga",
+      "attribute": "Darkus"
+    }
+  ],
+  "bakuganTrap": {
+    "name": "Scorpion",
+    "attribute": "Darkus"
+  },
+  "portalCards": {
+    "bronze": {
+      "name": "Yellow Gate"
+    },
+    "silver": {
+      "name": "VR Arena #3"
+    },
+    "gold": {
+      "name": "The Caves"
+    }
+  },
+  "abilityCards": {
+    "red": [
+      "Evil Power",
+      "Mirage"
+    ],
+    "green": [
+      "Copy Cat",
+      "Color Swap"
+    ],
+    "blue": [
+      "Circle of Fire",
+      "Big Brawl"
+    ]
+  }
+}

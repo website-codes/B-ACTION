@@ -1,0 +1,48 @@
+{
+  "format": "bakugan-action-team",
+  "version": 1,
+  "name": "Trio de Titanes Hammer Gorem Tuskor Dragonoid",
+  "bakugan": [
+    {
+      "name": "Hammer Gorem",
+      "attribute": "Subterra"
+    },
+    {
+      "name": "Tuskor",
+      "attribute": "Subterra"
+    },
+    {
+      "name": "Dragonoid",
+      "attribute": "Pyrus"
+    }
+  ],
+  "bakuganTrap": {
+    "name": "Scorpion",
+    "attribute": "Subterra"
+  },
+  "portalCards": {
+    "bronze": {
+      "name": "Stars and Planets"
+    },
+    "silver": {
+      "name": "Pebbles"
+    },
+    "gold": {
+      "name": "Windy Gate"
+    }
+  },
+  "abilityCards": {
+    "red": [
+      "Mirage",
+      "Restock"
+    ],
+    "green": [
+      "Copy Cat",
+      "Color Swap"
+    ],
+    "blue": [
+      "Big Brawl",
+      "Circle of Fire"
+    ]
+  }
+}

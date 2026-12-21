@@ -1,0 +1,48 @@
+{
+  "format": "bakugan-action-team",
+  "version": 1,
+  "name": "Marea Profunda Preyas Doble Sirenoid Juggernoid",
+  "bakugan": [
+    {
+      "name": "Preyas Doble",
+      "attribute": "Aquos"
+    },
+    {
+      "name": "Sirenoid",
+      "attribute": "Aquos"
+    },
+    {
+      "name": "Juggernoid",
+      "attribute": "Subterra"
+    }
+  ],
+  "bakuganTrap": {
+    "name": "Scorpion",
+    "attribute": "Aquos"
+  },
+  "portalCards": {
+    "bronze": {
+      "name": "Eye of the Storm"
+    },
+    "silver": {
+      "name": "Tourney Field 6"
+    },
+    "gold": {
+      "name": "Brick Gate"
+    }
+  },
+  "abilityCards": {
+    "red": [
+      "Stealth Move",
+      "Re-Roll"
+    ],
+    "green": [
+      "Copy Cat",
+      "Color Swap"
+    ],
+    "blue": [
+      "Circle of Fire",
+      "Bright Eyes"
+    ]
+  }
+}
