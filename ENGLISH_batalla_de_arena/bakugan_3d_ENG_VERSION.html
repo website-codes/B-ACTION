@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bakugan 3D — Brawl Arena</title>
+<link rel="stylesheet" href="../lanzamiento_bakugan/bakugan_3d.css?v=brawl-fault-penalties-11">
+</head>
+<body>
+<div id="hud">
+  <div class="top">
+    <div class="matchTracker"><small>POINTS</small><strong><span id="playerScore">0</span> — <span id="rivalScore">0</span></strong><span id="pileStatus">Loading piles…</span></div>
+    <div class="opponentStatus"><small>OPPONENT</small><strong id="opponentStatus">Waiting</strong></div>
+    <div class="statusStack">
+      <div class="status"><small>MATCH STATUS</small><strong id="status">Ready</strong><div id="progress"><div id="progressBar"></div></div></div>
+      <div class="brawlFaultTracker" aria-live="polite">
+        <div>Brawl Fault (Player): <strong id="playerBrawlFaultCount">0</strong></div>
+        <div>Brawl Fault (Opponent): <strong id="rivalBrawlFaultCount">0</strong></div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="help"><strong id="helpTitle">Bakugan Challenge</strong><span id="helpText">Start the battle and watch the arena introduction.</span></div>
+    <div class="controls hidden" id="runControls"><button id="left" aria-label="Move left">←</button><button id="right" aria-label="Move right">→</button></div>
+  </div>
+</div>
+<button id="reviewPortalsButton" class="mainButton reviewPortalsButton hidden" type="button">Review Portal Cards on Field</button>
+<div id="powerPanel" class="powerPanel hidden"><div class="powerHead"><span>LAUNCH POWER</span><span id="powerNumber">0%</span></div><div class="powerTrack"><div id="powerBar"></div></div><div class="powerHint">Hold and release to launch</div></div>
+<div id="brawlBanner">BRAWL!</div>
+<div class="overlay" id="startScreen"><div class="panel"><small>BAKUGAN CHALLENGE</small><h1>Get Ready to Brawl!</h1><p>Your test team loads automatically. To use another team, choose its image.</p><label class="fileButton" for="teamFile">Choose Team PNG</label><input id="teamFile" type="file" accept=".png,image/png"><div id="teamLoadStatus" class="phaseStatus" role="status">Looking for bakugan-equipo-DE_PRUEBA.png…</div><button class="mainButton" id="startButton" disabled>START BRAWL</button></div></div>
+<div class="overlay hidden" id="phaseScreen"><div class="panel phasePanel"><small id="phaseTag">YOUR TURN</small><h1 id="phaseTitle"></h1><p id="phaseDescription"></p><div id="phaseChoices" class="phaseChoices"></div><div id="phaseStatus" class="phaseStatus" role="status" aria-live="polite"></div></div></div>
+<div class="overlay hidden brawlPenaltyIntroScreen" id="brawlPenaltyIntroScreen" role="status" aria-live="assertive">
+  <div class="brawlPenaltyIntroText">
+    <h1>Brawl Fault</h1>
+    <p id="brawlPenaltyIntroOwner"></p>
+  </div>
+</div>
+<div class="overlay hidden portalDetailsOverlay" id="portalDetailsScreen" role="dialog" aria-modal="true" aria-labelledby="portalDetailName">
+  <div class="panel portalDetailsPanel">
+    <button id="portalDetailsClose" class="portalDetailsClose" type="button" aria-label="Close card details">×</button>
+    <header class="portalDetailsHeader">
+      <small>PORTAL CARD</small>
+      <h1 id="portalDetailName"></h1>
+      <span id="portalDetailTier" class="portalDetailTier"></span>
+    </header>
+    <div class="portalDetailsContent">
+      <div class="portalDetailArtwork"><img id="portalDetailImage" alt=""><span id="portalDetailImageStatus">Loading local image…</span></div>
+      <div class="portalDetailInfo">
+        <section class="portalDetailSection"><h2>Effect</h2><p id="portalDetailEffect"></p></section>
+        <section class="portalDetailSection"><h2>G-Power Boost</h2><div id="portalDetailPowerValues"></div></section>
+      </div>
+    </div>
+    <div id="brawlPenaltyPortalActions" class="brawlPenaltyPortalActions hidden">
+      <button id="brawlPenaltyChooseButton" class="mainButton brawlPenaltyChooseButton" type="button">Choose this card</button>
+      <button id="brawlPenaltyChooseAnotherButton" class="brawlPenaltyChooseAnother" type="button">Choose another card</button>
+    </div>
+    <div id="portalDetailsStatus" class="phaseStatus" role="status" aria-live="polite"></div>
+  </div>
+</div>
+<div class="overlay hidden" id="battleScreen">
+  <div class="panel battlePanel">
+    <img id="battleCardImage" src="../lanzamiento_bakugan/carta_anime_brawl.png" alt="Brawl Portal Card">
+    <small id="battleTag">BRAWL PORTAL CARD</small>
+    <div class="battleHeader">
+      <div class="battleIntro"><h1 id="battleTitle">Brawl!</h1><p id="battleDescription"></p></div>
+      <div id="abilityConfirmSlot" class="abilityConfirmSlot"></div>
+    </div>
+    <div id="battleDetails" class="battleDetails"></div>
+    <div id="trapChoicePanel" class="trapChoicePanel hidden" aria-live="polite">
+      <img id="trapChoiceImage" class="trapChoiceImage" alt="">
+      <div class="trapChoiceCopy">
+        <strong id="trapChoiceName"></strong>
+        <span id="trapChoiceDescription"></span>
+        <div id="trapChoiceAttributes" class="trapChoiceAttributes" aria-label="Available attributes"></div>
+      </div>
+    </div>
+    <div id="battleChoices" class="phaseChoices"></div>
+    <div id="battleStatus" class="phaseStatus" role="status" aria-live="polite"></div>
+  </div>
+  <div id="battleParticipantCards" class="battleParticipantCards" aria-label="Bakugan in battle" aria-hidden="true">
+    <article id="playerBattleCard" class="battleParticipantCard playerBattleCard">
+      <div class="battleParticipantArtwork"><img class="battleParticipantImage" alt=""></div>
+      <span id="playerPrintedGPowerTooltip" class="battlePrintedGPowerTooltip" role="tooltip" aria-hidden="true"></span>
+      <div class="battleParticipantPower">
+        <span class="portalPowerCircle battleAttributeSymbol" aria-hidden="true"></span>
+        <strong class="battleParticipantGPower"></strong>
+      </div>
+      <span class="battleTrapPowerDelta" aria-live="polite"></span>
+      <span class="battleGPowerBonus" aria-hidden="true"></span>
+      <span id="playerBattleTrap" class="battleTrapMiniature hidden" aria-hidden="true"><img alt=""></span>
+    </article>
+    <article id="rivalBattleCard" class="battleParticipantCard rivalBattleCard">
+      <div class="battleParticipantArtwork"><img class="battleParticipantImage" alt=""></div>
+      <span id="rivalPrintedGPowerTooltip" class="battlePrintedGPowerTooltip" role="tooltip" aria-hidden="true"></span>
+      <div class="battleParticipantPower">
+        <span class="portalPowerCircle battleAttributeSymbol" aria-hidden="true"></span>
+        <strong class="battleParticipantGPower"></strong>
+      </div>
+      <span class="battleTrapPowerDelta" aria-live="polite"></span>
+      <span class="battleGPowerBonus" aria-hidden="true"></span>
+      <span id="rivalBattleTrap" class="battleTrapMiniature hidden" aria-hidden="true"><img alt=""></span>
+    </article>
+  </div>
+  <div id="trapActivationAnimation" class="trapActivationAnimation hidden" aria-hidden="true"><img id="trapActivationImage" alt=""></div>
+</div>
+  <div class="overlay hidden coinFlipOverlay" id="coinFlipOverlay" role="dialog" aria-modal="true" aria-label="Coin flip">
+    <div id="coinRerollPrompt" class="coinRerollPrompt hidden" role="group" aria-label="Coin reflip">
+      <p>Would you like to flip the coin again?</p>
+      <div id="coinFlipActions" class="coinFlipActions"></div>
+    </div>
+    <span id="coinFlipAnnouncement" class="coinFlipVisuallyHidden" role="status" aria-live="polite"></span>
+    <button id="coinFlipCoin" class="coinFlipCoin" type="button" aria-label="Drag and release to flip the coin">
+      <span id="coinFlipDisc" class="coinFlipDisc">
+        <span id="coinHeadsFace" class="coinFlipFace coinHeads" aria-hidden="true"></span>
+        <span id="coinTailsFace" class="coinFlipFace coinTails" aria-hidden="true"></span>
+      </span>
+    </button>
+  </div>
+<div id="abilityCardTooltip" class="abilityCardTooltip" role="tooltip" aria-hidden="true" hidden></div>
+<div class="overlay hidden" id="resultScreen"><div class="panel"><small id="resultTag">RESULT</small><h1 id="resultTitle">Victory!</h1><p id="resultText"></p><button class="mainButton" id="restartButton">PLAY AGAIN</button></div></div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"}}
+</script>
+<script src="../ENGLISH-crear_equipo/portal_bronze_card_data__ENG_VERSION.js?v=bronze-effects-batch-2"></script>
+<script src="../ENGLISH-crear_equipo/portal_silver_card_data_ENG_VERSION.js?v=docx-1"></script>
+<script src="../ENGLISH-crear_equipo/portal_gold_card_data__ENG_VERSION.js?v=docx-1"></script>
+<script src="../ENGLISH-crear_equipo/portal_bronze_spritesheet__ENG_VERSION.js?v=bronze-optimized-96-3&optimized=1"></script>
+<script src="../ENGLISH-crear_equipo/portal_silver_spritesheet_ENG_VERSION.js?v=silver-optimized-96-2&optimized=1"></script>
+<script src="../ENGLISH-crear_equipo/portal_gold_spritesheet_ENG_VERSION.js?v=gold-optimized-96-2&optimized=1"></script>
+<script src="../ENGLISH-crear_equipo/red_ability_spritesheet_ENG_VERSION.js?v=red-ability-optimized-2&optimized=1"></script>
+<script src="../ENGLISH-crear_equipo/red_ability_card_data_ENG_VERSION.js?v=red-effects-docx-4"></script>
+<script src="../ENGLISH-crear_equipo/blue_ability_spritesheet__ENG_VERSION.js?v=blue-ability-optimized-1&optimized=1"></script>
+<script src="../ENGLISH-crear_equipo/blue_ability_card_data__ENG_VERSION.js?v=blue-effects-docx-1"></script>
+<script src="../ENGLISH-crear_equipo/green_ability_spritesheet_ENG_VERSION.js?v=green-ability-optimized-2&optimized=1"></script>
+<script src="../ENGLISH-crear_equipo/green_ability_card_data_ENG_VERSION.js?v=green-effects-docx-2"></script>
+<script src="card_effects_static_en.js"></script>
+<script src="../portal_card_images.js?v=portal-battle-full-resolution-1"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script type="module" src="bakugan_3d_ENG_VERSION.js?v=static-opponent-list-1"></script>
+</body>
+</html>
